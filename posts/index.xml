@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Quarto Studio — Posts</title>
+<link>https://igor-kan.github.io/quarto-website-template/posts/</link>
+<atom:link href="https://igor-kan.github.io/quarto-website-template/posts/index.xml" rel="self" type="application/rss+xml"/>
+<description>Essays, technical notes, and computational writing.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Welcome to Quarto Studio: Design System &amp; Component Tour</title>
+  <dc:creator>Igor Kan</dc:creator>
+  <link>https://igor-kan.github.io/quarto-website-template/posts/welcome-to-the-template/</link>
+  <description><![CDATA[ Explore the upgraded Notion-inspired theme, scroll progress bar, keyboard shortcuts, callouts, diagrams, and print styling. ]]></description>
+  <category>Design</category>
+  <category>Template</category>
+  <category>Quarto</category>
+  <guid>https://igor-kan.github.io/quarto-website-template/posts/welcome-to-the-template/</guid>
+  <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Mathematical &amp; Computational Writing in Quarto</title>
+  <dc:creator>Igor Kan</dc:creator>
+  <link>https://igor-kan.github.io/quarto-website-template/posts/math-and-computational-writing/</link>
+  <description><![CDATA[ Demonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks. ]]></description>
+  <category>Mathematics</category>
+  <category>Physics</category>
+  <category>Computing</category>
+  <guid>https://igor-kan.github.io/quarto-website-template/posts/math-and-computational-writing/</guid>
+  <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Publishing Workflow: Drafts, Freeze Caching &amp; Fast Local Previews</title>
+  <dc:creator>Igor Kan</dc:creator>
+  <link>https://igor-kan.github.io/quarto-website-template/posts/publishing-workflow-guide/</link>
+  <description><![CDATA[ How to manage drafts safely, separate public sites from private notes, and scale cleanly to hundreds of Quarto articles. ]]></description>
+  <category>Workflow</category>
+  <category>DevOps</category>
+  <category>Guide</category>
+  <guid>https://igor-kan.github.io/quarto-website-template/posts/publishing-workflow-guide/</guid>
+  <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

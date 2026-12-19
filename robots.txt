@@ -1,0 +1,1 @@
+Sitemap: https://igor-kan.github.io/quarto-website-template/sitemap.xml

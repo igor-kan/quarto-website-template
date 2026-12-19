@@ -1,0 +1,24 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/welcome-to-the-template/index.html",
+      "/posts/math-and-computational-writing/index.html",
+      "/posts/publishing-workflow-guide/index.html"
+    ]
+  },
+  {
+    "listing": "/guides/index.html",
+    "items": [
+      "/guides/customization.html"
+    ]
+  },
+  {
+    "listing": "/posts/index.html",
+    "items": [
+      "/posts/welcome-to-the-template/index.html",
+      "/posts/math-and-computational-writing/index.html",
+      "/posts/publishing-workflow-guide/index.html"
+    ]
+  }
+]
