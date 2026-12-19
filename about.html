@@ -6,7 +6,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Igor Kan">
 
 <title>About – Quarto Studio</title>
 <style>
@@ -26,41 +25,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -84,9 +48,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-fe3f157a686b5a388f1bc6c8d7236b0f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f78eaba075884d27ba2302f9d7ea61ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5b9a62b0899a927b9bd13417c01a394c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f78eaba075884d27ba2302f9d7ea61ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8b0b75812b24a0ba9aad7375b2e363c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-47dee2a7de322b8bb1372a3efb5f5ee8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8b0b75812b24a0ba9aad7375b2e363c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": true,
@@ -117,15 +81,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="expect" href="#quarto-header" blocking="render">
 
 
 <link rel="stylesheet" href="assets/styles.css">
 <meta property="og:title" content="About – Quarto Studio">
 <meta property="og:description" content="Design philosophy, technical stack, and colophon.">
+<meta property="og:image" content="https://igor-kan.github.io/quarto-website-template/assets/og-card.png">
 <meta property="og:site_name" content="Quarto Studio">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="About – Quarto Studio">
 <meta name="twitter:description" content="Design philosophy, technical stack, and colophon.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://igor-kan.github.io/quarto-website-template/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -382,7 +351,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">About</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<h1 class="title">About</h1>
 <p class="subtitle lead">Design philosophy, technical stack, and colophon.</p>
 </div>
 
@@ -390,12 +359,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Igor Kan </p>
-          </div>
-  </div>
     
   
     
@@ -431,19 +394,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Design &amp; Theme</strong></td>
-<td style="text-align: left;">Compiled Light &amp; Dark Sass themes, OS theme detection (<code>respect-user-color-scheme</code>), synced native scrollbars &amp; form controls, fluid <code>clamp()</code> typography.</td>
+<td style="text-align: left;">Compiled Light &amp; Dark Sass themes, OS theme detection (<code>respect-user-color-scheme</code>), synced native scrollbars &amp; controls, cross-document <code>@view-transition</code>, and Open Graph social preview card.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Reading Experience</strong></td>
-<td style="text-align: left;">Scroll-driven reading progress bar, balanced headlines (<code>text-wrap: balance</code>), <code>72ch</code> prose measure, section link copy toast, lightbox image zoom, and clean print CSS.</td>
+<td style="text-align: left;">Scroll-driven reading progress bar, balanced headlines (<code>text-wrap: balance</code>), <code>72ch</code> prose measure, hover citations &amp; BibTeX (<code>references.bib</code>), section link copy toast, lightbox zoom, and print CSS.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Navigation &amp; Discovery</strong></td>
-<td style="text-align: left;">Overlay search triggered with <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>, breadcrumbs, back-to-top navigation, RSS feed (<code>posts/index.xml</code>), and Open Graph metadata.</td>
+<td style="text-align: left;">Keyboard shortcuts (<kbd>/</kbd> search, <kbd>t</kbd> theme, <kbd>g</kbd> chords, <kbd>?</kbd> help modal), breadcrumbs, back-to-top navigation, RSS feed (<code>posts/index.xml</code>), and custom <code>404.qmd</code>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Developer Workflow</strong></td>
-<td style="text-align: left;"><code>scripts/init_site.py</code> site bootstrapper, <code>scripts/new_post.py</code> post generator, <code>Makefile</code> targets, <code>freeze: auto</code>, and cached GitHub Actions CI/CD.</td>
+<td style="text-align: left;"><code>scripts/init_site.py</code> (<code>blog</code>/<code>course</code>/<code>docs</code> presets), <code>scripts/new_post.py</code>, <code>scripts/audit_site.py</code> link/HTML auditor, <code>tests/test_scripts.py</code>, <code>Makefile</code>, and zero-touch GitHub Pages CI/CD.</td>
 </tr>
 </tbody>
 </table>
@@ -453,19 +416,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Built with <a href="https://quarto.org">Quarto</a>, deployed via GitHub Actions to GitHub Pages, and licensed under the MIT License.</p>
 
 
-<!-- -->
-
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <div id="reading-progress" aria-hidden="true"></div>
 <div id="qs-toast" class="qs-toast" role="status" aria-live="polite"></div>
 
+<dialog id="qs-shortcuts-dialog" class="qs-dialog" aria-labelledby="qs-shortcuts-title">
+  <div class="qs-dialog-header">
+    <h2 id="qs-shortcuts-title">Keyboard Shortcuts</h2>
+    <button type="button" class="qs-dialog-close" data-close-dialog="" aria-label="Close shortcuts dialog">Esc</button>
+  </div>
+  <ul class="qs-shortcut-list">
+    <li class="qs-shortcut-item">
+      <span>Open site search</span>
+      <span class="qs-shortcut-keys"><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Toggle light / dark theme</span>
+      <span class="qs-shortcut-keys"><kbd>t</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Home</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>h</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Posts</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>p</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Guides</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>g</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to About</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>a</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Show this help dialog</span>
+      <span class="qs-shortcut-keys"><kbd>?</kbd></span>
+    </li>
+  </ul>
+</dialog>
+
 <script>
 (() => {
-  // 1. Progressive fallback for scroll reading progress when CSS scroll-driven animations are unavailable
+  // 1. Reading progress bar visibility & fallback when CSS scroll-driven animations are unavailable
   const progressBar = document.getElementById("reading-progress");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const syncProgressVisibility = () => {
+    if (!progressBar) return;
+    const isScrollable = document.documentElement.scrollHeight - window.innerHeight > 120;
+    progressBar.classList.toggle("is-hidden", !isScrollable);
+  };
+
+  syncProgressVisibility();
+  window.addEventListener("resize", syncProgressVisibility, { passive: true });
 
   if (progressBar && !CSS.supports("animation-timeline", "scroll()") && !reducedMotion.matches) {
     let ticking = false;
@@ -485,27 +492,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     updateProgress();
   }
 
-  // 2. Keyboard shortcut ("/" or Cmd/Ctrl+K) to open Quarto search overlay
-  const isEditableTarget = (el) => {
-    if (!el) return false;
-    const tag = el.tagName;
-    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-  };
-
-  document.addEventListener("keydown", (event) => {
-    const openSearch =
-      (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !isEditableTarget(event.target)) ||
-      ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k");
-
-    if (!openSearch) return;
-    const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
-    if (trigger) {
-      event.preventDefault();
-      trigger.click();
-    }
-  });
-
-  // 3. Copy section URL with subtle toast when clicking heading anchors
+  // 2. Toast helper
   const toastEl = document.getElementById("qs-toast");
   let toastTimer = null;
   const showToast = (message) => {
@@ -516,6 +503,99 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 1800);
   };
 
+  // 3. Shortcuts dialog & keyboard navigation
+  const dialog = document.getElementById("qs-shortcuts-dialog");
+  if (dialog) {
+    const closeBtn = dialog.querySelector("[data-close-dialog]");
+    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  const getSiteRootUrl = (relativePath) => {
+    const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+    const offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+    return new URL(offset + relativePath, window.location.href).toString();
+  };
+
+  const isEditableTarget = (el) => {
+    if (!el) return false;
+    const tag = el.tagName;
+    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  };
+
+  let pendingChord = null;
+  let chordTimer = null;
+
+  document.addEventListener("keydown", (event) => {
+    const isMetaK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+    if (isMetaK) {
+      const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+      return;
+    }
+
+    if (event.ctrlKey || event.metaKey || event.altKey || isEditableTarget(event.target)) {
+      return;
+    }
+
+    // Two-key "g <dest>" navigation chords
+    if (pendingChord === "g") {
+      pendingChord = null;
+      window.clearTimeout(chordTimer);
+      const destinations = {
+        h: "index.html",
+        p: "posts/index.html",
+        g: "guides/index.html",
+        a: "about.html",
+      };
+      const dest = destinations[event.key.toLowerCase()];
+      if (dest) {
+        event.preventDefault();
+        window.location.href = getSiteRootUrl(dest);
+      }
+      return;
+    }
+
+    if (event.key === "/") {
+      const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+      return;
+    }
+
+    if (event.key === "?") {
+      if (dialog && typeof dialog.showModal === "function") {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else dialog.showModal();
+      }
+      return;
+    }
+
+    if (event.key.toLowerCase() === "t") {
+      const toggle = document.querySelector(".quarto-color-scheme-toggle");
+      if (toggle) {
+        event.preventDefault();
+        toggle.click();
+      }
+      return;
+    }
+
+    if (event.key.toLowerCase() === "g") {
+      pendingChord = "g";
+      window.clearTimeout(chordTimer);
+      chordTimer = window.setTimeout(() => { pendingChord = null; }, 900);
+    }
+  });
+
+  // 4. Copy direct section link on heading anchor clicks
   document.addEventListener("click", (event) => {
     const anchor = event.target.closest("a.anchorjs-link");
     if (!anchor || !navigator.clipboard) return;
@@ -646,57 +726,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -1126,35 +1155,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "About"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="an">subtitle:</span><span class="co"> "Design philosophy, technical stack, and colophon."</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="an">page-layout:</span><span class="co"> article</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="an">toc:</span><span class="co"> true</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="co">---</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a><span class="fu">## Philosophy</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>**Quarto Studio** is an opinionated, minimalist website template inspired by Notion's calm typography and editorial clarity. It is built for writers, researchers, engineers, and educators who want a single, maintainable foundation for:</span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a><span class="ss">- </span>Technical blogs and long-form essays</span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a><span class="ss">- </span>Computational physics, mathematics, and data science notebooks</span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a><span class="ss">- </span>Course websites, lecture notes, and structured knowledge bases</span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a><span class="fu">## Built-In Quality Features</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a><span class="pp">|</span> Category <span class="pp">|</span> Included Capabilities <span class="pp">|</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a><span class="pp">| :---</span> <span class="pp">| :---</span> <span class="pp">|</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a><span class="pp">|</span> **Design &amp; Theme** <span class="pp">|</span> Compiled Light &amp; Dark Sass themes, OS theme detection (<span class="in">`respect-user-color-scheme`</span>), synced native scrollbars &amp; form controls, fluid <span class="in">`clamp()`</span> typography. <span class="pp">|</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a><span class="pp">|</span> **Reading Experience** <span class="pp">|</span> Scroll-driven reading progress bar, balanced headlines (<span class="in">`text-wrap: balance`</span>), <span class="in">`72ch`</span> prose measure, section link copy toast, lightbox image zoom, and clean print CSS. <span class="pp">|</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a><span class="pp">|</span> **Navigation &amp; Discovery** <span class="pp">|</span> Overlay search triggered with <span class="dt">&lt;</span><span class="kw">kbd</span><span class="dt">&gt;</span>/<span class="dt">&lt;/</span><span class="kw">kbd</span><span class="dt">&gt;</span> or <span class="dt">&lt;</span><span class="kw">kbd</span><span class="dt">&gt;</span>Ctrl<span class="dt">&lt;/</span><span class="kw">kbd</span><span class="dt">&gt;</span>+<span class="dt">&lt;</span><span class="kw">kbd</span><span class="dt">&gt;</span>K<span class="dt">&lt;/</span><span class="kw">kbd</span><span class="dt">&gt;</span>, breadcrumbs, back-to-top navigation, RSS feed (<span class="in">`posts/index.xml`</span>), and Open Graph metadata. <span class="pp">|</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a><span class="pp">|</span> **Developer Workflow** <span class="pp">|</span> <span class="in">`scripts/init_site.py`</span> site bootstrapper, <span class="in">`scripts/new_post.py`</span> post generator, <span class="in">`Makefile`</span> targets, <span class="in">`freeze: auto`</span>, and cached GitHub Actions CI/CD. <span class="pp">|</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a><span class="fu">## Colophon</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>Built with <span class="co">[</span><span class="ot">Quarto</span><span class="co">](https://quarto.org)</span>, deployed via GitHub Actions to GitHub Pages, and licensed under the MIT License.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
-</div></div></div></div></div>
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

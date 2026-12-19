@@ -6,7 +6,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Igor Kan">
 
 <title>Quarto Studio — Minimalist Quarto Website Template – Quarto Studio</title>
 <style>
@@ -26,41 +25,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -86,9 +50,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-fe3f157a686b5a388f1bc6c8d7236b0f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f78eaba075884d27ba2302f9d7ea61ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5b9a62b0899a927b9bd13417c01a394c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f78eaba075884d27ba2302f9d7ea61ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-407e27ec548ea0c987ce21240c87bf11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cf835b535c0cd0b6dcbd2d067b00cb23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-407e27ec548ea0c987ce21240c87bf11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": true,
@@ -142,6 +106,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="expect" href="#quarto-header" blocking="render">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -175,9 +140,13 @@ window.Quarto = {
 
 <link rel="stylesheet" href="assets/styles.css">
 <meta property="og:title" content="Quarto Studio — Minimalist Quarto Website Template">
+<meta property="og:image" content="https://igor-kan.github.io/quarto-website-template/assets/og-card.png">
 <meta property="og:site_name" content="Quarto Studio">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Quarto Studio — Minimalist Quarto Website Template">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://igor-kan.github.io/quarto-website-template/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -419,31 +388,10 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1"><div class="quarto-title-block"><div class="quarto-title-tools-only"><h1></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-</div>
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta column-page">
-
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Igor Kan </p>
-          </div>
-  </div>
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <div class="hero-banner">
@@ -476,7 +424,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="recent-posts">Recent Posts</h2>
 <div id="listing-recent-posts" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="RGVzaWduJTJDVGVtcGxhdGUlMkNRdWFydG8=" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797703250615" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="397">
+<div class="quarto-post image-right" data-index="0" data-categories="RGVzaWduJTJDVGVtcGxhdGUlMkNRdWFydG8=" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797703787654" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="468">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./posts/welcome-to-the-template/index.html" class="no-external-icon">Welcome to Quarto Studio: Design System &amp; Component Tour</a>
@@ -501,11 +449,11 @@ window.Quarto = {
 <div class="listing-date">
 2026-12-19
 </div>
-<div class="listing-reading-time">2 min</div>
+<div class="listing-reading-time">3 min</div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="TWF0aGVtYXRpY3MlMkNQaHlzaWNzJTJDQ29tcHV0aW5n" data-listing-date-sort="1797552000000" data-listing-file-modified-sort="1797703250615" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="345">
+<div class="quarto-post image-right" data-index="1" data-categories="TWF0aGVtYXRpY3MlMkNQaHlzaWNzJTJDQ29tcHV0aW5n" data-listing-date-sort="1797552000000" data-listing-file-modified-sort="1797703787654" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="357">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./posts/math-and-computational-writing/index.html" class="no-external-icon">Mathematical &amp; Computational Writing in Quarto</a>
@@ -534,7 +482,7 @@ window.Quarto = {
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="V29ya2Zsb3clMkNEZXZPcHMlMkNHdWlkZQ==" data-listing-date-sort="1797465600000" data-listing-file-modified-sort="1797703250615" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="243">
+<div class="quarto-post image-right" data-index="2" data-categories="V29ya2Zsb3clMkNEZXZPcHMlMkNHdWlkZQ==" data-listing-date-sort="1797465600000" data-listing-file-modified-sort="1797703787654" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="243">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./posts/publishing-workflow-guide/index.html" class="no-external-icon">Publishing Workflow: Drafts, Freeze Caching &amp; Fast Local Previews</a>
@@ -569,19 +517,63 @@ window.Quarto = {
 
 
 
-<!-- -->
-
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <div id="reading-progress" aria-hidden="true"></div>
 <div id="qs-toast" class="qs-toast" role="status" aria-live="polite"></div>
 
+<dialog id="qs-shortcuts-dialog" class="qs-dialog" aria-labelledby="qs-shortcuts-title">
+  <div class="qs-dialog-header">
+    <h2 id="qs-shortcuts-title">Keyboard Shortcuts</h2>
+    <button type="button" class="qs-dialog-close" data-close-dialog="" aria-label="Close shortcuts dialog">Esc</button>
+  </div>
+  <ul class="qs-shortcut-list">
+    <li class="qs-shortcut-item">
+      <span>Open site search</span>
+      <span class="qs-shortcut-keys"><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Toggle light / dark theme</span>
+      <span class="qs-shortcut-keys"><kbd>t</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Home</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>h</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Posts</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>p</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Guides</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>g</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to About</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>a</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Show this help dialog</span>
+      <span class="qs-shortcut-keys"><kbd>?</kbd></span>
+    </li>
+  </ul>
+</dialog>
+
 <script>
 (() => {
-  // 1. Progressive fallback for scroll reading progress when CSS scroll-driven animations are unavailable
+  // 1. Reading progress bar visibility & fallback when CSS scroll-driven animations are unavailable
   const progressBar = document.getElementById("reading-progress");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const syncProgressVisibility = () => {
+    if (!progressBar) return;
+    const isScrollable = document.documentElement.scrollHeight - window.innerHeight > 120;
+    progressBar.classList.toggle("is-hidden", !isScrollable);
+  };
+
+  syncProgressVisibility();
+  window.addEventListener("resize", syncProgressVisibility, { passive: true });
 
   if (progressBar && !CSS.supports("animation-timeline", "scroll()") && !reducedMotion.matches) {
     let ticking = false;
@@ -601,27 +593,7 @@ window.Quarto = {
     updateProgress();
   }
 
-  // 2. Keyboard shortcut ("/" or Cmd/Ctrl+K) to open Quarto search overlay
-  const isEditableTarget = (el) => {
-    if (!el) return false;
-    const tag = el.tagName;
-    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-  };
-
-  document.addEventListener("keydown", (event) => {
-    const openSearch =
-      (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !isEditableTarget(event.target)) ||
-      ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k");
-
-    if (!openSearch) return;
-    const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
-    if (trigger) {
-      event.preventDefault();
-      trigger.click();
-    }
-  });
-
-  // 3. Copy section URL with subtle toast when clicking heading anchors
+  // 2. Toast helper
   const toastEl = document.getElementById("qs-toast");
   let toastTimer = null;
   const showToast = (message) => {
@@ -632,6 +604,99 @@ window.Quarto = {
     toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 1800);
   };
 
+  // 3. Shortcuts dialog & keyboard navigation
+  const dialog = document.getElementById("qs-shortcuts-dialog");
+  if (dialog) {
+    const closeBtn = dialog.querySelector("[data-close-dialog]");
+    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  const getSiteRootUrl = (relativePath) => {
+    const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+    const offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+    return new URL(offset + relativePath, window.location.href).toString();
+  };
+
+  const isEditableTarget = (el) => {
+    if (!el) return false;
+    const tag = el.tagName;
+    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  };
+
+  let pendingChord = null;
+  let chordTimer = null;
+
+  document.addEventListener("keydown", (event) => {
+    const isMetaK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+    if (isMetaK) {
+      const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+      return;
+    }
+
+    if (event.ctrlKey || event.metaKey || event.altKey || isEditableTarget(event.target)) {
+      return;
+    }
+
+    // Two-key "g <dest>" navigation chords
+    if (pendingChord === "g") {
+      pendingChord = null;
+      window.clearTimeout(chordTimer);
+      const destinations = {
+        h: "index.html",
+        p: "posts/index.html",
+        g: "guides/index.html",
+        a: "about.html",
+      };
+      const dest = destinations[event.key.toLowerCase()];
+      if (dest) {
+        event.preventDefault();
+        window.location.href = getSiteRootUrl(dest);
+      }
+      return;
+    }
+
+    if (event.key === "/") {
+      const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+      return;
+    }
+
+    if (event.key === "?") {
+      if (dialog && typeof dialog.showModal === "function") {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else dialog.showModal();
+      }
+      return;
+    }
+
+    if (event.key.toLowerCase() === "t") {
+      const toggle = document.querySelector(".quarto-color-scheme-toggle");
+      if (toggle) {
+        event.preventDefault();
+        toggle.click();
+      }
+      return;
+    }
+
+    if (event.key.toLowerCase() === "g") {
+      pendingChord = "g";
+      window.clearTimeout(chordTimer);
+      chordTimer = window.setTimeout(() => { pendingChord = null; }, 900);
+    }
+  });
+
+  // 4. Copy direct section link on heading anchor clicks
   document.addEventListener("click", (event) => {
     const anchor = event.target.closest("a.anchorjs-link");
     if (!anchor || !navigator.clipboard) return;
@@ -762,57 +827,6 @@ window.Quarto = {
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -1242,57 +1256,7 @@ window.Quarto = {
   </script>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="an">pagetitle:</span><span class="co"> "Quarto Studio — Minimalist Quarto Website Template"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="an">page-layout:</span><span class="co"> full</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="an">toc:</span><span class="co"> false</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="an">listing:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="co">  id: recent-posts</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="co">  contents: "posts/*/index.qmd"</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a><span class="co">  sort: "date desc"</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a><span class="co">  type: default</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a><span class="co">  max-items: 5</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a><span class="co">  categories: false</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a><span class="co">  sort-ui: false</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a><span class="co">  filter-ui: false</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a><span class="co">  fields: [date, title, description, categories, reading-time]</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a><span class="co">---</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>::: {.hero-banner}</span>
-<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a><span class="co">[</span><span class="ot">Quarto Template</span><span class="co">]</span>{.hero-eyebrow}</span>
-<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a><span class="fu"># Quarto Studio</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a><span class="fu">### A clean, Notion-inspired foundation for essays, technical writing, research notes, and course sites.</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>::: {.hero-actions}</span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a><span class="co">[</span><span class="ot">Browse Posts</span><span class="co">](posts/index.qmd)</span>{.hero-btn .hero-btn-primary}</span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a><span class="co">[</span><span class="ot">Customization Guide</span><span class="co">](guides/customization.qmd)</span>{.hero-btn}</span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>:::</span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>:::</span>
-<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a>::: {.card-grid}</span>
-<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a>::: {.feature-card}</span>
-<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a><span class="fu">### [Posts &amp; Essays](posts/index.qmd)</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a>Long-form writing, equations, diagrams, and searchable category archives.</span>
-<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a>:::</span>
-<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a>::: {.feature-card}</span>
-<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a><span class="fu">### [Guides &amp; Docs](guides/index.qmd)</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>Structured technical handbooks, setup instructions, and reference tables.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a>:::</span>
-<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a>::: {.feature-card}</span>
-<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a><span class="fu">### [About &amp; Colophon](about.qmd)</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a>Design principles, accessibility defaults, and publishing architecture.</span>
-<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a>:::</span>
-<span id="cb1-44"><a href="#cb1-44" aria-label="44"></a>:::</span>
-<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a><span class="fu">## Recent Posts</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-label="48"></a>::: {#recent-posts}</span>
-<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
-</div></div></div></div></div>
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

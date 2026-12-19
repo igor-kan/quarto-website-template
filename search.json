@@ -4,14 +4,14 @@
     "href": "posts/welcome-to-the-template/index.html",
     "title": "Welcome to Quarto Studio: Design System & Component Tour",
     "section": "",
-    "text": "This template refines a battle-tested Notion-style Quarto architecture into a clean, reusable starting point for personal blogs, research journals, and university course websites.\nKey upgrades built into every page:\n\nNative Light & Dark Mode: Respects the visitor’s OS preference automatically (respect-user-color-scheme: true), syncs browser scrollbars and form controls via color-scheme, and avoids white flash on page load.\nScroll-Driven Reading Progress: Driven natively by CSS animation-timeline: scroll() on modern browsers (with a lightweight passive fallback and full prefers-reduced-motion support).\nKeyboard-First Navigation: Press / or Ctrl+K anywhere to jump straight into the search overlay, or click any heading link icon to copy its direct anchor URL.\nPrint-Ready Output: Open your browser’s print dialog (Ctrl+P) to get a clean, chrome-free PDF with intact code blocks and equations."
+    "text": "This template refines a battle-tested Notion-style Quarto architecture into a clean, reusable starting point for personal blogs, research journals, and university course websites.\nKey upgrades built into every page:\n\nNative Light & Dark Mode: Respects the visitor’s OS preference automatically (respect-user-color-scheme: true), syncs browser scrollbars and form controls via color-scheme, and avoids white flash on page load.\nScroll-Driven Reading Progress: Driven natively by CSS animation-timeline: scroll() on modern browsers (with a lightweight passive fallback and full prefers-reduced-motion support).\nKeyboard-First Navigation: Press / or Ctrl+K to search, t to toggle light/dark mode, ? to view all keyboard shortcuts, or click any heading link icon to copy its direct anchor URL.\nSmooth Page Transitions: Cross-document @view-transition animations keep navigation between articles seamless while respecting prefers-reduced-motion.\nPrint-Ready Output: Open your browser’s print dialog (Ctrl+P) to get a clean, chrome-free PDF with intact code blocks and equations."
   },
   {
     "objectID": "posts/welcome-to-the-template/index.html#why-this-template-exists",
     "href": "posts/welcome-to-the-template/index.html#why-this-template-exists",
     "title": "Welcome to Quarto Studio: Design System & Component Tour",
     "section": "",
-    "text": "This template refines a battle-tested Notion-style Quarto architecture into a clean, reusable starting point for personal blogs, research journals, and university course websites.\nKey upgrades built into every page:\n\nNative Light & Dark Mode: Respects the visitor’s OS preference automatically (respect-user-color-scheme: true), syncs browser scrollbars and form controls via color-scheme, and avoids white flash on page load.\nScroll-Driven Reading Progress: Driven natively by CSS animation-timeline: scroll() on modern browsers (with a lightweight passive fallback and full prefers-reduced-motion support).\nKeyboard-First Navigation: Press / or Ctrl+K anywhere to jump straight into the search overlay, or click any heading link icon to copy its direct anchor URL.\nPrint-Ready Output: Open your browser’s print dialog (Ctrl+P) to get a clean, chrome-free PDF with intact code blocks and equations."
+    "text": "This template refines a battle-tested Notion-style Quarto architecture into a clean, reusable starting point for personal blogs, research journals, and university course websites.\nKey upgrades built into every page:\n\nNative Light & Dark Mode: Respects the visitor’s OS preference automatically (respect-user-color-scheme: true), syncs browser scrollbars and form controls via color-scheme, and avoids white flash on page load.\nScroll-Driven Reading Progress: Driven natively by CSS animation-timeline: scroll() on modern browsers (with a lightweight passive fallback and full prefers-reduced-motion support).\nKeyboard-First Navigation: Press / or Ctrl+K to search, t to toggle light/dark mode, ? to view all keyboard shortcuts, or click any heading link icon to copy its direct anchor URL.\nSmooth Page Transitions: Cross-document @view-transition animations keep navigation between articles seamless while respecting prefers-reduced-motion.\nPrint-Ready Output: Open your browser’s print dialog (Ctrl+P) to get a clean, chrome-free PDF with intact code blocks and equations."
   },
   {
     "objectID": "posts/welcome-to-the-template/index.html#callout-blocks",
@@ -42,6 +42,13 @@
     "text": "Responsive Tables\n\n\n\n\n\n\n\n\nFeature\nPrevious Template\nQuarto Studio Template\n\n\n\n\nTheme Architecture\nSingle CSS file with !important overrides\nCompiled light/dark Sass themes + semantic CSS tokens\n\n\nOS Theme Sync\nManual toggle only\nAutomatic OS detection + synced native scrollbars\n\n\nReading Progress\nNot included\nNative CSS scroll-driven progress bar + fallback\n\n\nImage Zoom\nStatic images\nBuilt-in lightbox: true click-to-zoom\n\n\nSyndication\nNone\nRSS feed (posts/index.xml) + Open Graph cards\n\n\nScaffolding\nManual copy-paste\ninit_site.py, new_post.py, and Makefile\n\n\n\n\n“Good typography is invisible until you try to read for an hour without it.”"
   },
   {
+    "objectID": "posts/welcome-to-the-template/index.html#collapsible-notion-toggles",
+    "href": "posts/welcome-to-the-template/index.html#collapsible-notion-toggles",
+    "title": "Welcome to Quarto Studio: Design System & Component Tour",
+    "section": "Collapsible Notion Toggles",
+    "text": "Collapsible Notion Toggles\n\n\nClick to expand template quick-reference checklist\n\n\nRun python3 scripts/init_site.py --preset course ... for university course hubs or --preset docs for engineering docs.\nRun make check before pushing to verify zero broken links, valid RSS XML, and clean HTML metadata.\nPress ? anywhere on the site to view all keyboard shortcuts."
+  },
+  {
     "objectID": "posts/math-and-computational-writing/index.html",
     "href": "posts/math-and-computational-writing/index.html",
     "title": "Mathematical & Computational Writing in Quarto",
@@ -67,42 +74,49 @@
     "href": "posts/math-and-computational-writing/index.html#numerical-scheme-comparison",
     "title": "Mathematical & Computational Writing in Quarto",
     "section": "Numerical Scheme Comparison",
-    "text": "Numerical Scheme Comparison\n\n\n\nTable 1: Common finite-difference discretizations for Equation 1.\n\n\n\n\n\n\n\n\n\n\n\nScheme\nTime Accuracy\nSpace Accuracy\nStability Condition\n\n\n\n\nForward Euler (FTCS)\n\\(\\mathcal{O}(\\Delta t)\\)\n\\(\\mathcal{O}(\\Delta x^2)\\)\n\\(\\alpha \\Delta t / \\Delta x^2 \\le \\frac{1}{2}\\)\n\n\nBackward Euler (BTCS)\n\\(\\mathcal{O}(\\Delta t)\\)\n\\(\\mathcal{O}(\\Delta x^2)\\)\nUnconditionally stable\n\n\nCrank–Nicolson\n\\(\\mathcal{O}(\\Delta t^2)\\)\n\\(\\mathcal{O}(\\Delta x^2)\\)\nUnconditionally stable"
+    "text": "Numerical Scheme Comparison\n\n\n\nTable 1: Common finite-difference discretizations for Equation 1.\n\n\n\n\n\n\n\n\n\n\n\nScheme\nTime Accuracy\nSpace Accuracy\nStability Condition\n\n\n\n\nForward Euler (FTCS)\n\\(\\mathcal{O}(\\Delta t)\\)\n\\(\\mathcal{O}(\\Delta x^2)\\)\n\\(\\alpha \\Delta t / \\Delta x^2 \\le \\frac{1}{2}\\)\n\n\nBackward Euler (BTCS)\n\\(\\mathcal{O}(\\Delta t)\\)\n\\(\\mathcal{O}(\\Delta x^2)\\)\nUnconditionally stable\n\n\nCrank–Nicolson (Crank and Nicolson 1947)\n\\(\\mathcal{O}(\\Delta t^2)\\)\n\\(\\mathcal{O}(\\Delta x^2)\\)\nUnconditionally stable"
   },
   {
     "objectID": "posts/math-and-computational-writing/index.html#annotated-code-blocks",
     "href": "posts/math-and-computational-writing/index.html#annotated-code-blocks",
     "title": "Mathematical & Computational Writing in Quarto",
     "section": "Annotated Code Blocks",
-    "text": "Annotated Code Blocks\nWith code-fold: show, code-line-numbers: true, and code-copy: true, readers can inspect, collapse, or copy numerical code without leaving the narrative:\n#| filename: crank_nicolson.py\nimport numpy as np\n\ndef damped_oscillator(t: np.ndarray, gamma: float = 0.25, omega: float = 4.0) -&gt; np.ndarray:\n    \"\"\"Evaluate x(t) = exp(-gamma * t) * cos(omega * t).\"\"\"\n    return np.exp(-gamma * t) * np.cos(omega * t)\n\nif __name__ == \"__main__\":\n    grid = np.linspace(0.0, 8.0, 400)\n    values = damped_oscillator(grid)\n    print(f\"Peak amplitude: {values.max():.4f}, final value: {values[-1]:.4f}\")\n\n\n\n\n\n\nImportantReproducible Execution with freeze: auto\n\n\n\nTo turn any code fence into an executable cell, switch ```python to ```{python} and uncomment jupyter + numpy in requirements.txt. Quarto freezes execution outputs under _freeze/ so CI builds stay deterministic and fast."
+    "text": "Annotated Code Blocks\nWith code-fold: show, code-line-numbers: true, and code-copy: true, readers can inspect, collapse, or copy numerical code without leaving the narrative:\n#| filename: crank_nicolson.py\nimport numpy as np\n\ndef damped_oscillator(t: np.ndarray, gamma: float = 0.25, omega: float = 4.0) -&gt; np.ndarray:\n    \"\"\"Evaluate x(t) = exp(-gamma * t) * cos(omega * t).\"\"\"\n    return np.exp(-gamma * t) * np.cos(omega * t)\n\nif __name__ == \"__main__\":\n    grid = np.linspace(0.0, 8.0, 400)\n    values = damped_oscillator(grid)\n    print(f\"Peak amplitude: {values.max():.4f}, final value: {values[-1]:.4f}\")\n\n\n\n\n\n\nImportantReproducible Execution with freeze: auto\n\n\n\nIn the spirit of literate programming (Knuth 1984), Quarto (Allaire et al. 2024) lets you combine prose, equations, and executable computations in a single source document. Switch ```python to ```{python} and uncomment jupyter + numpy in requirements.txt to execute cells live and cache outputs in _freeze/."
+  },
+  {
+    "objectID": "posts/math-and-computational-writing/index.html#references",
+    "href": "posts/math-and-computational-writing/index.html#references",
+    "title": "Mathematical & Computational Writing in Quarto",
+    "section": "References",
+    "text": "References\n\n\nAllaire, J. J., Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervieux. 2024. Quarto. Released. https://quarto.org.\n\n\nCrank, John, and Phyllis Nicolson. 1947. “A Practical Method for Numerical Evaluation of Solutions of Partial Differential Equations of the Heat-Conduction Type.” Mathematical Proceedings of the Cambridge Philosophical Society 43 (1): 50–67. https://doi.org/10.1017/S0305004100023197.\n\n\nKnuth, Donald E. 1984. “Literate Programming.” The Computer Journal 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "",
+    "title": "Quarto Studio",
     "section": "",
-    "text": "Code"
+    "text": "Quarto Template\n\n\n\n\n\nBrowse Posts Customization Guide"
   },
   {
     "objectID": "index.html#recent-posts",
     "href": "index.html#recent-posts",
-    "title": "",
+    "title": "Quarto Studio",
     "section": "Recent Posts",
-    "text": "Recent Posts\n\n\n\n\n\nWelcome to Quarto Studio: Design System & Component Tour\n\n\n\nDesign\n\nTemplate\n\nQuarto\n\n\n\n\nExplore the upgraded Notion-inspired theme, scroll progress bar, keyboard shortcuts, callouts, diagrams, and print styling.\n\n\n\n\n\n\n2026-12-19\n\n2 min\n\n\n\n\n\n\nMathematical & Computational Writing in Quarto\n\n\n\nMathematics\n\nPhysics\n\nComputing\n\n\n\n\nDemonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks.\n\n\n\n\n\n\n2026-12-18\n\n2 min\n\n\n\n\n\n\nPublishing Workflow: Drafts, Freeze Caching & Fast Local Previews\n\n\n\nWorkflow\n\nDevOps\n\nGuide\n\n\n\n\nHow to manage drafts safely, separate public sites from private notes, and scale cleanly to hundreds of Quarto articles.\n\n\n\n\n\n\n2026-12-17\n\n2 min\n\n\n\n\nNo matching items"
+    "text": "Recent Posts\n\n\n\n\n\nWelcome to Quarto Studio: Design System & Component Tour\n\n\n\nDesign\n\nTemplate\n\nQuarto\n\n\n\n\nExplore the upgraded Notion-inspired theme, scroll progress bar, keyboard shortcuts, callouts, diagrams, and print styling.\n\n\n\n\n\n\n2026-12-19\n\n3 min\n\n\n\n\n\n\nMathematical & Computational Writing in Quarto\n\n\n\nMathematics\n\nPhysics\n\nComputing\n\n\n\n\nDemonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks.\n\n\n\n\n\n\n2026-12-18\n\n2 min\n\n\n\n\n\n\nPublishing Workflow: Drafts, Freeze Caching & Fast Local Previews\n\n\n\nWorkflow\n\nDevOps\n\nGuide\n\n\n\n\nHow to manage drafts safely, separate public sites from private notes, and scale cleanly to hundreds of Quarto articles.\n\n\n\n\n\n\n2026-12-17\n\n2 min\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "guides/customization.html",
     "href": "guides/customization.html",
     "title": "Customization & Setup Guide",
     "section": "",
-    "text": "After creating a repository from this template, run the included setup script to update _quarto.yml, index.qmd, and README.md in one step:\npython3 scripts/init_site.py \\\n  --title \"My Technical Blog\" \\\n  --subtitle \"Notes on systems, math, and software engineering\" \\\n  --author \"Your Name\" \\\n  --github-user \"your-username\" \\\n  --repo \"my-technical-blog\"\nPass --clean-demo if you also want to remove the starter showcase posts and begin with a blank archive."
+    "text": "After creating a repository from this template, run the included setup script to update _quarto.yml, index.qmd, and README.md in one step:\npython3 scripts/init_site.py \\\n  --title \"My Technical Blog\" \\\n  --subtitle \"Notes on systems, math, and software engineering\" \\\n  --author \"Your Name\" \\\n  --github-user \"your-username\" \\\n  --repo \"my-technical-blog\" \\\n  --preset blog\nChoose from three built-in site presets via --preset:\n\n\n\n\n\n\n\n\nPreset\nBest For\nGenerated Structure\n\n\n\n\nblog (default)\nPersonal blogs, essays, research notes\nMinimalist hero + recent posts + posts/ archive & RSS\n\n\ncourse\nUniversity courses & study hubs\nCourse navbar, notes/, problems/, reference/, and schedule roadmap\n\n\ndocs\nEngineering handbooks & documentation\nDocumentation-first hero, guides/ table hub, and changelog\n\n\n\nPass --clean-demo if you also want to remove the starter showcase posts and begin with a blank archive."
   },
   {
     "objectID": "guides/customization.html#quick-bootstrap",
     "href": "guides/customization.html#quick-bootstrap",
     "title": "Customization & Setup Guide",
     "section": "",
-    "text": "After creating a repository from this template, run the included setup script to update _quarto.yml, index.qmd, and README.md in one step:\npython3 scripts/init_site.py \\\n  --title \"My Technical Blog\" \\\n  --subtitle \"Notes on systems, math, and software engineering\" \\\n  --author \"Your Name\" \\\n  --github-user \"your-username\" \\\n  --repo \"my-technical-blog\"\nPass --clean-demo if you also want to remove the starter showcase posts and begin with a blank archive."
+    "text": "After creating a repository from this template, run the included setup script to update _quarto.yml, index.qmd, and README.md in one step:\npython3 scripts/init_site.py \\\n  --title \"My Technical Blog\" \\\n  --subtitle \"Notes on systems, math, and software engineering\" \\\n  --author \"Your Name\" \\\n  --github-user \"your-username\" \\\n  --repo \"my-technical-blog\" \\\n  --preset blog\nChoose from three built-in site presets via --preset:\n\n\n\n\n\n\n\n\nPreset\nBest For\nGenerated Structure\n\n\n\n\nblog (default)\nPersonal blogs, essays, research notes\nMinimalist hero + recent posts + posts/ archive & RSS\n\n\ncourse\nUniversity courses & study hubs\nCourse navbar, notes/, problems/, reference/, and schedule roadmap\n\n\ndocs\nEngineering handbooks & documentation\nDocumentation-first hero, guides/ table hub, and changelog\n\n\n\nPass --clean-demo if you also want to remove the starter showcase posts and begin with a blank archive."
   },
   {
     "objectID": "guides/customization.html#adjusting-colors-typography",
@@ -117,6 +131,20 @@
     "title": "Customization & Setup Guide",
     "section": "Adding Executable Code Cells",
     "text": "Adding Executable Code Cells\nBy default, execute.freeze: auto is enabled in _quarto.yml:\n\nUncomment the Python packages you need in requirements.txt (or install your own R/Julia/Python environment).\nRender locally with quarto render — Quarto saves computational outputs under _freeze/.\nCommit _freeze/ alongside your .qmd files so GitHub Actions builds in seconds without re-executing unchanged notebooks.\n\n\n\n\n\n\n\nTipZero-Lag Preview for Large Archives\n\n\n\nWhen a site grows to hundreds of articles, use ./scripts/precompile.sh followed by ./scripts/serve_site.sh (http://localhost:4200) instead of quarto preview for instant static navigation."
+  },
+  {
+    "objectID": "guides/customization.html#reader-keyboard-shortcuts",
+    "href": "guides/customization.html#reader-keyboard-shortcuts",
+    "title": "Customization & Setup Guide",
+    "section": "Reader Keyboard Shortcuts",
+    "text": "Reader Keyboard Shortcuts\nEvery rendered page includes lightweight keyboard navigation (ignored when typing inside inputs):\n\n\n\n\n\n\n\nShortcut\nAction\n\n\n\n\n/ or Ctrl+K\nOpen site search overlay\n\n\nt\nToggle light / dark theme\n\n\ng then h / p / g / a\nJump to Home, Posts, Guides, or About\n\n\n?\nOpen keyboard shortcuts help dialog"
+  },
+  {
+    "objectID": "guides/customization.html#quality-checks-auditing",
+    "href": "guides/customization.html#quality-checks-auditing",
+    "title": "Customization & Setup Guide",
+    "section": "Quality Checks & Auditing",
+    "text": "Quality Checks & Auditing\nBefore pushing changes, run:\nmake check\nThis runs the unittest suite (tests/test_scripts.py), renders the full Quarto website, and executes scripts/audit_site.py to check for broken internal links, missing images, invalid RSS/sitemap XML, missing &lt;title&gt;/&lt;h1&gt; metadata, and leaked drafts."
   },
   {
     "objectID": "guides/customization.html#deploying-to-github-pages",
@@ -144,7 +172,7 @@
     "href": "about.html#built-in-quality-features",
     "title": "About",
     "section": "Built-In Quality Features",
-    "text": "Built-In Quality Features\n\n\n\n\n\n\n\nCategory\nIncluded Capabilities\n\n\n\n\nDesign & Theme\nCompiled Light & Dark Sass themes, OS theme detection (respect-user-color-scheme), synced native scrollbars & form controls, fluid clamp() typography.\n\n\nReading Experience\nScroll-driven reading progress bar, balanced headlines (text-wrap: balance), 72ch prose measure, section link copy toast, lightbox image zoom, and clean print CSS.\n\n\nNavigation & Discovery\nOverlay search triggered with / or Ctrl+K, breadcrumbs, back-to-top navigation, RSS feed (posts/index.xml), and Open Graph metadata.\n\n\nDeveloper Workflow\nscripts/init_site.py site bootstrapper, scripts/new_post.py post generator, Makefile targets, freeze: auto, and cached GitHub Actions CI/CD."
+    "text": "Built-In Quality Features\n\n\n\n\n\n\n\nCategory\nIncluded Capabilities\n\n\n\n\nDesign & Theme\nCompiled Light & Dark Sass themes, OS theme detection (respect-user-color-scheme), synced native scrollbars & controls, cross-document @view-transition, and Open Graph social preview card.\n\n\nReading Experience\nScroll-driven reading progress bar, balanced headlines (text-wrap: balance), 72ch prose measure, hover citations & BibTeX (references.bib), section link copy toast, lightbox zoom, and print CSS.\n\n\nNavigation & Discovery\nKeyboard shortcuts (/ search, t theme, g chords, ? help modal), breadcrumbs, back-to-top navigation, RSS feed (posts/index.xml), and custom 404.qmd.\n\n\nDeveloper Workflow\nscripts/init_site.py (blog/course/docs presets), scripts/new_post.py, scripts/audit_site.py link/HTML auditor, tests/test_scripts.py, Makefile, and zero-touch GitHub Pages CI/CD."
   },
   {
     "objectID": "about.html#colophon",
@@ -158,14 +186,14 @@
     "href": "guides/index.html",
     "title": "Guides",
     "section": "",
-    "text": "Use this section as a documentation hub, course syllabus directory, or technical handbook. Table listings keep reference material compact and instantly filterable.\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nTitle\n\n\n\nDescription\n\n\n\nDate\n\n\n\n\n\n\n\n\nCustomization & Setup Guide\n\n\nConfigure branding, colors, navigation, Python execution, and GitHub Pages in minutes.\n\n\n2026-12-19\n\n\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Use this section as a documentation hub, course syllabus directory, or technical handbook. Table listings keep reference material compact and instantly filterable.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nTitle\n\n\n\nDescription\n\n\n\nDate\n\n\n\n\n\n\n\n\nCustomization & Setup Guide\n\n\nConfigure branding, colors, navigation, Python execution, and GitHub Pages in minutes.\n\n\n2026-12-19\n\n\n\n\n\n\nNo matching items\n Back to top"
   },
   {
     "objectID": "posts/index.html",
     "href": "posts/index.html",
     "title": "Posts",
     "section": "",
-    "text": "Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n      \n        Reading Time (Low to High)\n      \n      \n        Reading Time (High to Low)\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nWelcome to Quarto Studio: Design System & Component Tour\n\n\n\nDesign\n\nTemplate\n\nQuarto\n\n\n\n\nExplore the upgraded Notion-inspired theme, scroll progress bar, keyboard shortcuts, callouts, diagrams, and print styling.\n\n\n\n\n\n\n2026-12-19\n\n2 min\n\n\n\n\n\n\nMathematical & Computational Writing in Quarto\n\n\n\nMathematics\n\nPhysics\n\nComputing\n\n\n\n\nDemonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks.\n\n\n\n\n\n\n2026-12-18\n\n2 min\n\n\n\n\n\n\nPublishing Workflow: Drafts, Freeze Caching & Fast Local Previews\n\n\n\nWorkflow\n\nDevOps\n\nGuide\n\n\n\n\nHow to manage drafts safely, separate public sites from private notes, and scale cleanly to hundreds of Quarto articles.\n\n\n\n\n\n\n2026-12-17\n\n2 min\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n      \n        Reading Time (Low to High)\n      \n      \n        Reading Time (High to Low)\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nWelcome to Quarto Studio: Design System & Component Tour\n\n\n\nDesign\n\nTemplate\n\nQuarto\n\n\n\n\nExplore the upgraded Notion-inspired theme, scroll progress bar, keyboard shortcuts, callouts, diagrams, and print styling.\n\n\n\n\n\n\n2026-12-19\n\n3 min\n\n\n\n\n\n\nMathematical & Computational Writing in Quarto\n\n\n\nMathematics\n\nPhysics\n\nComputing\n\n\n\n\nDemonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks.\n\n\n\n\n\n\n2026-12-18\n\n2 min\n\n\n\n\n\n\nPublishing Workflow: Drafts, Freeze Caching & Fast Local Previews\n\n\n\nWorkflow\n\nDevOps\n\nGuide\n\n\n\n\nHow to manage drafts safely, separate public sites from private notes, and scale cleanly to hundreds of Quarto articles.\n\n\n\n\n\n\n2026-12-17\n\n2 min\n\n\n\n\nNo matching items\n Back to top"
   },
   {
     "objectID": "posts/publishing-workflow-guide/index.html",

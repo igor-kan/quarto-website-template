@@ -64,7 +64,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -86,9 +105,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-fe3f157a686b5a388f1bc6c8d7236b0f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f78eaba075884d27ba2302f9d7ea61ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-5b9a62b0899a927b9bd13417c01a394c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-f78eaba075884d27ba2302f9d7ea61ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8b0b75812b24a0ba9aad7375b2e363c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-47dee2a7de322b8bb1372a3efb5f5ee8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-8b0b75812b24a0ba9aad7375b2e363c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -122,6 +141,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="expect" href="#quarto-header" blocking="render">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -156,11 +176,13 @@ window.Quarto = {
 <link rel="stylesheet" href="../../assets/styles.css">
 <meta property="og:title" content="Mathematical &amp; Computational Writing in Quarto – Quarto Studio">
 <meta property="og:description" content="Demonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks.">
-<meta property="og:image" content="https://igor-kan.github.io/quarto-website-template/assets/harmonic-wave.svg">
+<meta property="og:image" content="https://igor-kan.github.io/quarto-website-template/assets/og-card.png">
 <meta property="og:site_name" content="Quarto Studio">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Mathematical &amp; Computational Writing in Quarto – Quarto Studio">
 <meta name="twitter:description" content="Demonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks.">
-<meta name="twitter:image" content="https://igor-kan.github.io/quarto-website-template/assets/harmonic-wave.svg">
+<meta name="twitter:image" content="https://igor-kan.github.io/quarto-website-template/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -410,6 +432,7 @@ window.Quarto = {
   <li><a href="#vector-figures-with-lightbox-zoom" id="toc-vector-figures-with-lightbox-zoom" class="nav-link" data-scroll-target="#vector-figures-with-lightbox-zoom">Vector Figures with Lightbox Zoom</a></li>
   <li><a href="#numerical-scheme-comparison" id="toc-numerical-scheme-comparison" class="nav-link" data-scroll-target="#numerical-scheme-comparison">Numerical Scheme Comparison</a></li>
   <li><a href="#annotated-code-blocks" id="toc-annotated-code-blocks" class="nav-link" data-scroll-target="#annotated-code-blocks">Annotated Code Blocks</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/igor-kan/quarto-website-template/blob/main/posts/math-and-computational-writing/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/igor-kan/quarto-website-template/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -521,7 +544,7 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
 <td style="text-align: left;">Unconditionally stable</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Crank–Nicolson</td>
+<td style="text-align: left;">Crank–Nicolson <span class="citation" data-cites="crank1947practical">(<a href="#ref-crank1947practical" role="doc-biblioref">Crank and Nicolson 1947</a>)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathcal{O}(\Delta t^2)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathcal{O}(\Delta x^2)\)</span></td>
 <td style="text-align: left;">Unconditionally stable</td>
@@ -556,7 +579,21 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>To turn any code fence into an executable cell, switch <code>```python</code> to <code>```{python}</code> and uncomment <code>jupyter</code> + <code>numpy</code> in <code>requirements.txt</code>. Quarto freezes execution outputs under <code>_freeze/</code> so CI builds stay deterministic and fast.</p>
+<p>In the spirit of literate programming <span class="citation" data-cites="knuth1984literate">(<a href="#ref-knuth1984literate" role="doc-biblioref">Knuth 1984</a>)</span>, Quarto <span class="citation" data-cites="allaire2024quarto">(<a href="#ref-allaire2024quarto" role="doc-biblioref">Allaire et al. 2024</a>)</span> lets you combine prose, equations, and executable computations in a single source document. Switch <code>```python</code> to <code>```{python}</code> and uncomment <code>jupyter</code> + <code>numpy</code> in <code>requirements.txt</code> to execute cells live and cache outputs in <code>_freeze/</code>.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-allaire2024quarto" class="csl-entry" role="listitem">
+Allaire, J. J., Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervieux. 2024. <em>Quarto</em>. Released. <a href="https://quarto.org">https://quarto.org</a>.
+</div>
+<div id="ref-crank1947practical" class="csl-entry" role="listitem">
+Crank, John, and Phyllis Nicolson. 1947. <span>“A Practical Method for Numerical Evaluation of Solutions of Partial Differential Equations of the Heat-Conduction Type.”</span> <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 43 (1): 50–67. <a href="https://doi.org/10.1017/S0305004100023197">https://doi.org/10.1017/S0305004100023197</a>.
+</div>
+<div id="ref-knuth1984literate" class="csl-entry" role="listitem">
+Knuth, Donald E. 1984. <span>“Literate Programming.”</span> <em>The Computer Journal</em> 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
 </div>
 </div>
 
@@ -569,11 +606,57 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
 <div id="reading-progress" aria-hidden="true"></div>
 <div id="qs-toast" class="qs-toast" role="status" aria-live="polite"></div>
 
+<dialog id="qs-shortcuts-dialog" class="qs-dialog" aria-labelledby="qs-shortcuts-title">
+  <div class="qs-dialog-header">
+    <h2 id="qs-shortcuts-title">Keyboard Shortcuts</h2>
+    <button type="button" class="qs-dialog-close" data-close-dialog="" aria-label="Close shortcuts dialog">Esc</button>
+  </div>
+  <ul class="qs-shortcut-list">
+    <li class="qs-shortcut-item">
+      <span>Open site search</span>
+      <span class="qs-shortcut-keys"><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Toggle light / dark theme</span>
+      <span class="qs-shortcut-keys"><kbd>t</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Home</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>h</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Posts</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>p</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to Guides</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>g</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Go to About</span>
+      <span class="qs-shortcut-keys"><kbd>g</kbd> <kbd>a</kbd></span>
+    </li>
+    <li class="qs-shortcut-item">
+      <span>Show this help dialog</span>
+      <span class="qs-shortcut-keys"><kbd>?</kbd></span>
+    </li>
+  </ul>
+</dialog>
+
 <script>
 (() => {
-  // 1. Progressive fallback for scroll reading progress when CSS scroll-driven animations are unavailable
+  // 1. Reading progress bar visibility & fallback when CSS scroll-driven animations are unavailable
   const progressBar = document.getElementById("reading-progress");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const syncProgressVisibility = () => {
+    if (!progressBar) return;
+    const isScrollable = document.documentElement.scrollHeight - window.innerHeight > 120;
+    progressBar.classList.toggle("is-hidden", !isScrollable);
+  };
+
+  syncProgressVisibility();
+  window.addEventListener("resize", syncProgressVisibility, { passive: true });
 
   if (progressBar && !CSS.supports("animation-timeline", "scroll()") && !reducedMotion.matches) {
     let ticking = false;
@@ -593,27 +676,7 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
     updateProgress();
   }
 
-  // 2. Keyboard shortcut ("/" or Cmd/Ctrl+K) to open Quarto search overlay
-  const isEditableTarget = (el) => {
-    if (!el) return false;
-    const tag = el.tagName;
-    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-  };
-
-  document.addEventListener("keydown", (event) => {
-    const openSearch =
-      (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !isEditableTarget(event.target)) ||
-      ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k");
-
-    if (!openSearch) return;
-    const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
-    if (trigger) {
-      event.preventDefault();
-      trigger.click();
-    }
-  });
-
-  // 3. Copy section URL with subtle toast when clicking heading anchors
+  // 2. Toast helper
   const toastEl = document.getElementById("qs-toast");
   let toastTimer = null;
   const showToast = (message) => {
@@ -624,6 +687,99 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
     toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 1800);
   };
 
+  // 3. Shortcuts dialog & keyboard navigation
+  const dialog = document.getElementById("qs-shortcuts-dialog");
+  if (dialog) {
+    const closeBtn = dialog.querySelector("[data-close-dialog]");
+    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  const getSiteRootUrl = (relativePath) => {
+    const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+    const offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+    return new URL(offset + relativePath, window.location.href).toString();
+  };
+
+  const isEditableTarget = (el) => {
+    if (!el) return false;
+    const tag = el.tagName;
+    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  };
+
+  let pendingChord = null;
+  let chordTimer = null;
+
+  document.addEventListener("keydown", (event) => {
+    const isMetaK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+    if (isMetaK) {
+      const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+      return;
+    }
+
+    if (event.ctrlKey || event.metaKey || event.altKey || isEditableTarget(event.target)) {
+      return;
+    }
+
+    // Two-key "g <dest>" navigation chords
+    if (pendingChord === "g") {
+      pendingChord = null;
+      window.clearTimeout(chordTimer);
+      const destinations = {
+        h: "index.html",
+        p: "posts/index.html",
+        g: "guides/index.html",
+        a: "about.html",
+      };
+      const dest = destinations[event.key.toLowerCase()];
+      if (dest) {
+        event.preventDefault();
+        window.location.href = getSiteRootUrl(dest);
+      }
+      return;
+    }
+
+    if (event.key === "/") {
+      const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+      if (trigger) {
+        event.preventDefault();
+        trigger.click();
+      }
+      return;
+    }
+
+    if (event.key === "?") {
+      if (dialog && typeof dialog.showModal === "function") {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else dialog.showModal();
+      }
+      return;
+    }
+
+    if (event.key.toLowerCase() === "t") {
+      const toggle = document.querySelector(".quarto-color-scheme-toggle");
+      if (toggle) {
+        event.preventDefault();
+        toggle.click();
+      }
+      return;
+    }
+
+    if (event.key.toLowerCase() === "g") {
+      pendingChord = "g";
+      window.clearTimeout(chordTimer);
+      chordTimer = window.setTimeout(() => { pendingChord = null; }, 900);
+    }
+  });
+
+  // 4. Copy direct section link on heading anchor clicks
   document.addEventListener("click", (event) => {
     const anchor = event.target.closest("a.anchorjs-link");
     if (!anchor || !navigator.clipboard) return;
@@ -1270,7 +1426,7 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
 <span id="cb2-33"><a href="#cb2-33" aria-label="33"></a><span class="pp">| :---</span> <span class="pp">| :---:</span> <span class="pp">| :---:</span> <span class="pp">| :---</span> <span class="pp">|</span></span>
 <span id="cb2-34"><a href="#cb2-34" aria-label="34"></a><span class="pp">|</span> Forward Euler (FTCS) <span class="pp">|</span> $\mathcal{O}(\Delta t)$ <span class="pp">|</span> $\mathcal{O}(\Delta x^2)$ <span class="pp">|</span> $\alpha \Delta t / \Delta x^2 \le \frac{1}{2}$ <span class="pp">|</span></span>
 <span id="cb2-35"><a href="#cb2-35" aria-label="35"></a><span class="pp">|</span> Backward Euler (BTCS) <span class="pp">|</span> $\mathcal{O}(\Delta t)$ <span class="pp">|</span> $\mathcal{O}(\Delta x^2)$ <span class="pp">|</span> Unconditionally stable <span class="pp">|</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-label="36"></a><span class="pp">|</span> Crank–Nicolson <span class="pp">|</span> $\mathcal{O}(\Delta t^2)$ <span class="pp">|</span> $\mathcal{O}(\Delta x^2)$ <span class="pp">|</span> Unconditionally stable <span class="pp">|</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-label="36"></a><span class="pp">|</span> Crank–Nicolson <span class="co">[</span><span class="ot">@crank1947practical</span><span class="co">]</span> <span class="pp">|</span> $\mathcal{O}(\Delta t^2)$ <span class="pp">|</span> $\mathcal{O}(\Delta x^2)$ <span class="pp">|</span> Unconditionally stable <span class="pp">|</span></span>
 <span id="cb2-37"><a href="#cb2-37" aria-label="37"></a></span>
 <span id="cb2-38"><a href="#cb2-38" aria-label="38"></a>: Common finite-difference discretizations for @eq-heat. {#tbl-methods}</span>
 <span id="cb2-39"><a href="#cb2-39" aria-label="39"></a></span>
@@ -1294,8 +1450,13 @@ Table&nbsp;1: Common finite-difference discretizations for <a href="#eq-heat" cl
 <span id="cb2-57"><a href="#cb2-57" aria-label="57"></a></span>
 <span id="cb2-58"><a href="#cb2-58" aria-label="58"></a>::: {.callout-important}</span>
 <span id="cb2-59"><a href="#cb2-59" aria-label="59"></a><span class="fu">### Reproducible Execution with `freeze: auto`</span></span>
-<span id="cb2-60"><a href="#cb2-60" aria-label="60"></a>To turn any code fence into an executable cell, switch `<span class="in">``` ```</span>python ```` to `<span class="in">``` ```</span>{python} ```<span class="in">` and uncomment `</span>jupyter<span class="in">` + `</span>numpy<span class="in">` in `</span>requirements.txt<span class="in">`. Quarto freezes execution outputs under `</span>_freeze/` so CI builds stay deterministic and fast.</span>
-<span id="cb2-61"><a href="#cb2-61" aria-label="61"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-60"><a href="#cb2-60" aria-label="60"></a>In the spirit of literate programming <span class="co">[</span><span class="ot">@knuth1984literate</span><span class="co">]</span>, Quarto <span class="co">[</span><span class="ot">@allaire2024quarto</span><span class="co">]</span> lets you combine prose, equations, and executable computations in a single source document. Switch `<span class="in">``` ```</span>python ```` to `<span class="in">``` ```</span>{python} ```<span class="in">` and uncomment `</span>jupyter<span class="in">` + `</span>numpy<span class="in">` in `</span>requirements.txt<span class="in">` to execute cells live and cache outputs in `</span>_freeze/`.</span>
+<span id="cb2-61"><a href="#cb2-61" aria-label="61"></a>:::</span>
+<span id="cb2-62"><a href="#cb2-62" aria-label="62"></a></span>
+<span id="cb2-63"><a href="#cb2-63" aria-label="63"></a><span class="fu">## References</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-label="64"></a></span>
+<span id="cb2-65"><a href="#cb2-65" aria-label="65"></a>::: {#refs}</span>
+<span id="cb2-66"><a href="#cb2-66" aria-label="66"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
