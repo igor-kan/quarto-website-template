@@ -11,7 +11,7 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Check for active Python dependencies
         id: pydeps
@@ -24,7 +24,7 @@ jobs:
 
       - name: Set up Python
         if: steps.pydeps.outputs.needed == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"

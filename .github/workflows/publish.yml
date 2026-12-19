@@ -16,7 +16,7 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Check for active Python dependencies
         id: pydeps
@@ -29,7 +29,7 @@ jobs:
 
       - name: Set up Python
         if: steps.pydeps.outputs.needed == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
@@ -41,6 +41,18 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Ensure gh-pages branch exists
+        run: |
+          if ! git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            EMPTY_TREE=$(git hash-object -t tree /dev/null)
+            COMMIT=$(GIT_AUTHOR_NAME="github-actions[bot]" \
+              GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
+              GIT_COMMITTER_NAME="github-actions[bot]" \
+              GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
+              git commit-tree "$EMPTY_TREE" -m "Initialize gh-pages branch")
+            git push origin "$COMMIT:refs/heads/gh-pages"
+          fi
 
       - name: Render and Publish to gh-pages
         uses: quarto-dev/quarto-actions/publish@v2
