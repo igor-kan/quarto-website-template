@@ -1,0 +1,49 @@
+---
+pagetitle: "Quarto Studio — Minimalist Quarto Website Template"
+page-layout: full
+toc: false
+listing:
+  id: recent-posts
+  contents: "posts/*/index.qmd"
+  sort: "date desc"
+  type: default
+  max-items: 5
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields: [date, title, description, categories, reading-time]
+---
+
+::: {.hero-banner}
+[Quarto Template]{.hero-eyebrow}
+
+# Quarto Studio
+### A clean, Notion-inspired foundation for essays, technical writing, research notes, and course sites.
+
+::: {.hero-actions}
+[Browse Posts](posts/index.qmd){.hero-btn .hero-btn-primary}
+[Customization Guide](guides/customization.qmd){.hero-btn}
+:::
+:::
+
+::: {.card-grid}
+::: {.feature-card}
+### [Posts & Essays](posts/index.qmd)
+Long-form writing, equations, diagrams, and searchable category archives.
+:::
+
+::: {.feature-card}
+### [Guides & Docs](guides/index.qmd)
+Structured technical handbooks, setup instructions, and reference tables.
+:::
+
+::: {.feature-card}
+### [About & Colophon](about.qmd)
+Design principles, accessibility defaults, and publishing architecture.
+:::
+:::
+
+## Recent Posts
+
+::: {#recent-posts}
+:::

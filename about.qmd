@@ -1,0 +1,27 @@
+---
+title: "About"
+subtitle: "Design philosophy, technical stack, and colophon."
+page-layout: article
+toc: true
+---
+
+## Philosophy
+
+**Quarto Studio** is an opinionated, minimalist website template inspired by Notion's calm typography and editorial clarity. It is built for writers, researchers, engineers, and educators who want a single, maintainable foundation for:
+
+- Technical blogs and long-form essays
+- Computational physics, mathematics, and data science notebooks
+- Course websites, lecture notes, and structured knowledge bases
+
+## Built-In Quality Features
+
+| Category | Included Capabilities |
+| :--- | :--- |
+| **Design & Theme** | Compiled Light & Dark Sass themes, OS theme detection (`respect-user-color-scheme`), synced native scrollbars & form controls, fluid `clamp()` typography. |
+| **Reading Experience** | Scroll-driven reading progress bar, balanced headlines (`text-wrap: balance`), `72ch` prose measure, section link copy toast, lightbox image zoom, and clean print CSS. |
+| **Navigation & Discovery** | Overlay search triggered with <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>, breadcrumbs, back-to-top navigation, RSS feed (`posts/index.xml`), and Open Graph metadata. |
+| **Developer Workflow** | `scripts/init_site.py` site bootstrapper, `scripts/new_post.py` post generator, `Makefile` targets, `freeze: auto`, and cached GitHub Actions CI/CD. |
+
+## Colophon
+
+Built with [Quarto](https://quarto.org), deployed via GitHub Actions to GitHub Pages, and licensed under the MIT License.

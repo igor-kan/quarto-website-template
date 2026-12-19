@@ -1,0 +1,39 @@
+/*-- scss:defaults --*/
+
+// Notion-inspired Light Palette
+$white: #ffffff;
+$body-bg: #ffffff;
+$body-color: #37352f;
+$body-secondary-color: #6f6e69;
+
+$primary: #0b6e99;
+$secondary: #787774;
+$link-color: #0b6e99;
+$link-hover-color: #084f6e;
+
+$border-color: #ebeae6;
+$code-bg: #f7f6f3;
+$code-color: #c93b3b;
+$pre-bg: #f7f6f3;
+
+$navbar-bg: rgba(255, 255, 255, 0.88);
+$navbar-fg: #37352f;
+$navbar-hl: #0b6e99;
+
+$footer-bg: #ffffff;
+$footer-fg: #787774;
+
+$callout-color-note: #0b6e99;
+$callout-color-tip: #0f7b6c;
+$callout-color-important: #6940a5;
+$callout-color-warning: #d9730d;
+$callout-color-caution: #e03e3e;
+
+$font-family-sans-serif: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+$headings-font-weight: 650;
+$border-radius: 0.5rem;
+$border-radius-sm: 0.35rem;
+$border-radius-lg: 0.75rem;
+
+/*-- scss:rules --*/

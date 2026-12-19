@@ -1,0 +1,18 @@
+---
+title: "Posts"
+subtitle: "Browse essays, technical notes, and worked examples by date, category, or keyword."
+page-layout: full
+toc: false
+listing:
+  contents: "*/index.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: [date, title, reading-time]
+  filter-ui: true
+  fields: [date, title, description, categories, reading-time]
+  feed:
+    title: "Quarto Studio — Posts"
+    description: "Essays, technical notes, and computational writing."
+    type: partial
+---

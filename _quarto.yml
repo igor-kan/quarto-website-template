@@ -1,0 +1,86 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "**/*.qmd"
+    - "!README.md"
+    - "!AGENTS.md"
+    - "!GEMINI.md"
+    - "!LICENSE"
+
+execute:
+  freeze: auto
+
+author: "Igor Kan"
+
+website:
+  title: "Quarto Studio"
+  site-url: "https://igor-kan.github.io/quarto-website-template"
+  repo-url: "https://github.com/igor-kan/quarto-website-template"
+  repo-actions: [source, issue]
+  description: "A minimalist Notion-inspired Quarto website template for essays, technical writing, research notes, and course hubs."
+  favicon: assets/favicon.svg
+  open-graph: true
+  twitter-card: true
+  back-to-top-navigation: true
+  bread-crumbs: true
+  search:
+    location: navbar
+    type: overlay
+    copy-button: true
+  navbar:
+    pinned: true
+    left:
+      - href: index.qmd
+        text: Home
+      - href: posts/index.qmd
+        text: Posts
+      - href: guides/index.qmd
+        text: Guides
+      - href: about.qmd
+        text: About
+    right:
+      - icon: rss
+        href: posts/index.xml
+        aria-label: RSS Feed
+      - icon: github
+        href: https://github.com/igor-kan/quarto-website-template
+        aria-label: GitHub Repository
+  page-footer:
+    border: true
+    left: "© 2026 Igor Kan"
+    right:
+      - text: "RSS"
+        href: posts/index.xml
+      - text: "Guides"
+        href: guides/index.qmd
+      - text: "Source"
+        href: https://github.com/igor-kan/quarto-website-template
+
+format:
+  html:
+    respect-user-color-scheme: true
+    theme:
+      light: [cosmo, assets/theme-light.scss]
+      dark: [darkly, assets/theme-dark.scss]
+    css: assets/styles.css
+    include-in-header: assets/head.html
+    include-after-body: assets/enhancements.html
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    toc-expand: 2
+    smooth-scroll: true
+    anchor-sections: true
+    link-external-newwindow: true
+    html-math-method: mathjax
+    code-fold: show
+    code-tools: true
+    code-copy: true
+    code-overflow: wrap
+    code-line-numbers: true
+    lightbox: true
+    date-format: "YYYY-MM-DD"
+    fig-align: center
+    fig-responsive: true

@@ -1,0 +1,70 @@
+<div id="reading-progress" aria-hidden="true"></div>
+<div id="qs-toast" class="qs-toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // 1. Progressive fallback for scroll reading progress when CSS scroll-driven animations are unavailable
+  const progressBar = document.getElementById("reading-progress");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (progressBar && !CSS.supports("animation-timeline", "scroll()") && !reducedMotion.matches) {
+    let ticking = false;
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateProgress();
+  }
+
+  // 2. Keyboard shortcut ("/" or Cmd/Ctrl+K) to open Quarto search overlay
+  const isEditableTarget = (el) => {
+    if (!el) return false;
+    const tag = el.tagName;
+    return el.isContentEditable || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  };
+
+  document.addEventListener("keydown", (event) => {
+    const openSearch =
+      (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !isEditableTarget(event.target)) ||
+      ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k");
+
+    if (!openSearch) return;
+    const trigger = document.querySelector("#quarto-search .aa-DetachedSearchButton, #quarto-search button");
+    if (trigger) {
+      event.preventDefault();
+      trigger.click();
+    }
+  });
+
+  // 3. Copy section URL with subtle toast when clicking heading anchors
+  const toastEl = document.getElementById("qs-toast");
+  let toastTimer = null;
+  const showToast = (message) => {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 1800);
+  };
+
+  document.addEventListener("click", (event) => {
+    const anchor = event.target.closest("a.anchorjs-link");
+    if (!anchor || !navigator.clipboard) return;
+    const href = anchor.getAttribute("href");
+    if (!href) return;
+    const fullUrl = new URL(href, window.location.href).toString();
+    navigator.clipboard.writeText(fullUrl).then(() => {
+      showToast("Section link copied");
+    }).catch(() => {});
+  });
+})();
+</script>

@@ -1,0 +1,84 @@
+---
+title: "Welcome to Quarto Studio: Design System & Component Tour"
+description: "Explore the upgraded Notion-inspired theme, scroll progress bar, keyboard shortcuts, callouts, diagrams, and print styling."
+date: "2026-12-19"
+categories: [Design, Template, Quarto]
+---
+
+## Why This Template Exists
+
+This template refines a battle-tested Notion-style Quarto architecture into a clean, reusable starting point for personal blogs, research journals, and university course websites.
+
+Key upgrades built into every page:
+
+- **Native Light & Dark Mode**: Respects the visitor's OS preference automatically (`respect-user-color-scheme: true`), syncs browser scrollbars and form controls via `color-scheme`, and avoids white flash on page load.
+- **Scroll-Driven Reading Progress**: Driven natively by CSS `animation-timeline: scroll()` on modern browsers (with a lightweight passive fallback and full `prefers-reduced-motion` support).
+- **Keyboard-First Navigation**: Press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> anywhere to jump straight into the search overlay, or click any heading link icon to copy its direct anchor URL.
+- **Print-Ready Output**: Open your browser's print dialog (<kbd>Ctrl</kbd>+<kbd>P</kbd>) to get a clean, chrome-free PDF with intact code blocks and equations.
+
+## Callout Blocks
+
+::: {.callout-note}
+### Note Callout
+Use notes for editorial context, background remarks, or links to companion repositories.
+:::
+
+::: {.callout-tip}
+### Tip Callout
+Use tips for keyboard shortcuts, performance flags, or workflow improvements.
+:::
+
+::: {.callout-warning}
+### Warning Callout
+Use warnings to highlight breaking changes, rate limits, or security considerations.
+:::
+
+## Code Blocks & Tabsets
+
+::: {.panel-tabset}
+
+### CLI Scaffolding
+
+```bash
+# Bootstrap branding and repo links
+python3 scripts/init_site.py --title "My Site" --repo "my-site"
+
+# Scaffold a new draft article
+python3 scripts/new_post.py "Notes on Spectral Methods" --categories "Math,HPC" --draft
+```
+
+### Makefile Targets
+
+```makefile
+make preview    # Live Quarto preview server
+make render     # Build static site into _site/
+make serve      # Zero-lag static server on localhost:4200
+make check      # Validate build cleanly
+```
+
+:::
+
+## Publishing Architecture
+
+Every page renders cleanly into static HTML and deploys automatically through GitHub Actions:
+
+```{mermaid}
+flowchart LR
+  A["Author .qmd + _freeze"] --> B["Local Render / Check"]
+  B --> C["Git Push to main"]
+  C --> D["GitHub Actions: Quarto Publish"]
+  D --> E["GitHub Pages (gh-pages)"]
+```
+
+## Responsive Tables
+
+| Feature | Previous Template | Quarto Studio Template |
+| :--- | :--- | :--- |
+| Theme Architecture | Single CSS file with `!important` overrides | Compiled light/dark Sass themes + semantic CSS tokens |
+| OS Theme Sync | Manual toggle only | Automatic OS detection + synced native scrollbars |
+| Reading Progress | Not included | Native CSS scroll-driven progress bar + fallback |
+| Image Zoom | Static images | Built-in `lightbox: true` click-to-zoom |
+| Syndication | None | RSS feed (`posts/index.xml`) + Open Graph cards |
+| Scaffolding | Manual copy-paste | `init_site.py`, `new_post.py`, and `Makefile` |
+
+> "Good typography is invisible until you try to read for an hour without it."

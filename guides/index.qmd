@@ -1,0 +1,17 @@
+---
+title: "Guides"
+subtitle: "Structured documentation and operational playbooks for customizing and scaling your site."
+page-layout: full
+toc: false
+listing:
+  contents: "*.qmd"
+  exclude:
+    filename: "index.qmd"
+  type: table
+  sort: "title asc"
+  sort-ui: [title, date]
+  filter-ui: true
+  fields: [title, description, date]
+---
+
+Use this section as a documentation hub, course syllabus directory, or technical handbook. Table listings keep reference material compact and instantly filterable.

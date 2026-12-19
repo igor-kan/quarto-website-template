@@ -1,0 +1,51 @@
+---
+title: "Customization & Setup Guide"
+description: "Configure branding, colors, navigation, Python execution, and GitHub Pages in minutes."
+date: "2026-12-19"
+categories: [Guide, Setup]
+---
+
+## Quick Bootstrap
+
+After creating a repository from this template, run the included setup script to update `_quarto.yml`, `index.qmd`, and `README.md` in one step:
+
+```bash
+python3 scripts/init_site.py \
+  --title "My Technical Blog" \
+  --subtitle "Notes on systems, math, and software engineering" \
+  --author "Your Name" \
+  --github-user "your-username" \
+  --repo "my-technical-blog"
+```
+
+Pass `--clean-demo` if you also want to remove the starter showcase posts and begin with a blank archive.
+
+## Adjusting Colors & Typography
+
+All theme tokens live in two places:
+
+| File | Responsibility |
+| :--- | :--- |
+| `assets/theme-light.scss` & `assets/theme-dark.scss` | Bootstrap & Quarto Sass variables compiled into light/dark themes. |
+| `assets/styles.css` | Semantic `--qs-*` tokens, fluid typography, reading progress bar, callouts, cards, Mermaid styling, and print CSS. |
+
+To change the accent color site-wide, edit `$primary` / `$link-color` in the `.scss` files and `--qs-accent` in `assets/styles.css`.
+
+## Adding Executable Code Cells
+
+By default, `execute.freeze: auto` is enabled in `_quarto.yml`:
+
+1. Uncomment the Python packages you need in `requirements.txt` (or install your own R/Julia/Python environment).
+2. Render locally with `quarto render` — Quarto saves computational outputs under `_freeze/`.
+3. Commit `_freeze/` alongside your `.qmd` files so GitHub Actions builds in seconds without re-executing unchanged notebooks.
+
+::: {.callout-tip}
+### Zero-Lag Preview for Large Archives
+When a site grows to hundreds of articles, use `./scripts/precompile.sh` followed by `./scripts/serve_site.sh` (`http://localhost:4200`) instead of `quarto preview` for instant static navigation.
+:::
+
+## Deploying to GitHub Pages
+
+1. Push your repository to GitHub on the `main` branch.
+2. In **Settings → Pages**, set the source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
+3. Push any commit to `main` (or manually trigger **Actions → Quarto Publish**). The workflow renders the site and publishes it to `gh-pages` automatically.

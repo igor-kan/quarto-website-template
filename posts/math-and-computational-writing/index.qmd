@@ -1,0 +1,61 @@
+---
+title: "Mathematical & Computational Writing in Quarto"
+description: "Demonstrating LaTeX equations, cross-references, high-DPI vector diagrams, lightbox zoom, and foldable code blocks."
+date: "2026-12-18"
+categories: [Mathematics, Physics, Computing]
+---
+
+## Clean Equation Typesetting
+
+Long display equations automatically wrap inside horizontally scrollable containers on narrow viewports so mobile layouts never break. Consider the one-dimensional heat equation with thermal diffusivity $\alpha > 0$:
+
+$$
+\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}, \qquad x \in [0, L], \; t > 0
+$$ {#eq-heat}
+
+Using separation of variables $u(x, t) = X(x)\,T(t)$ with homogeneous Dirichlet boundary conditions $u(0, t) = u(L, t) = 0$, the exact Fourier series solution to @eq-heat is:
+
+$$
+u(x, t) = \sum_{n=1}^{\infty} b_n \sin\!\left(\frac{n\pi x}{L}\right) \exp\!\left(-\alpha \left(\frac{n\pi}{L}\right)^2 t\right), \quad b_n = \frac{2}{L} \int_0^L u(x, 0)\sin\!\left(\frac{n\pi x}{L}\right)\mathrm{d}x
+$$ {#eq-fourier}
+
+## Vector Figures with Lightbox Zoom
+
+Click the figure below to inspect it in full-screen lightbox view:
+
+![Underdamped harmonic oscillation $x(t) = A e^{-\gamma t}\cos(\omega t)$ bounded by its exponential decay envelope $\pm A e^{-\gamma t}$.](../../assets/harmonic-wave.svg){#fig-wave}
+
+As shown in @fig-wave, the oscillation frequency $\omega = \sqrt{\omega_0^2 - \gamma^2}$ remains constant while the amplitude decays geometrically every half-period.
+
+## Numerical Scheme Comparison
+
+| Scheme | Time Accuracy | Space Accuracy | Stability Condition |
+| :--- | :---: | :---: | :--- |
+| Forward Euler (FTCS) | $\mathcal{O}(\Delta t)$ | $\mathcal{O}(\Delta x^2)$ | $\alpha \Delta t / \Delta x^2 \le \frac{1}{2}$ |
+| Backward Euler (BTCS) | $\mathcal{O}(\Delta t)$ | $\mathcal{O}(\Delta x^2)$ | Unconditionally stable |
+| Crank–Nicolson | $\mathcal{O}(\Delta t^2)$ | $\mathcal{O}(\Delta x^2)$ | Unconditionally stable |
+
+: Common finite-difference discretizations for @eq-heat. {#tbl-methods}
+
+## Annotated Code Blocks
+
+With `code-fold: show`, `code-line-numbers: true`, and `code-copy: true`, readers can inspect, collapse, or copy numerical code without leaving the narrative:
+
+```python
+#| filename: crank_nicolson.py
+import numpy as np
+
+def damped_oscillator(t: np.ndarray, gamma: float = 0.25, omega: float = 4.0) -> np.ndarray:
+    """Evaluate x(t) = exp(-gamma * t) * cos(omega * t)."""
+    return np.exp(-gamma * t) * np.cos(omega * t)
+
+if __name__ == "__main__":
+    grid = np.linspace(0.0, 8.0, 400)
+    values = damped_oscillator(grid)
+    print(f"Peak amplitude: {values.max():.4f}, final value: {values[-1]:.4f}")
+```
+
+::: {.callout-important}
+### Reproducible Execution with `freeze: auto`
+To turn any code fence into an executable cell, switch ```` ```python ```` to ```` ```{python} ```` and uncomment `jupyter` + `numpy` in `requirements.txt`. Quarto freezes execution outputs under `_freeze/` so CI builds stay deterministic and fast.
+:::

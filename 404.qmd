@@ -1,0 +1,18 @@
+---
+title: "Page Not Found"
+page-layout: full
+toc: false
+search: false
+---
+
+::: {.hero-banner}
+[404]{.hero-eyebrow}
+
+# This page could not be found
+### The link may have moved, or the draft may not be published yet. Press `/` to search the site or return home.
+
+::: {.hero-actions}
+[Back to Home](index.qmd){.hero-btn .hero-btn-primary}
+[Browse All Posts](posts/index.qmd){.hero-btn}
+:::
+:::

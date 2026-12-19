@@ -1,0 +1,923 @@
+/* ==========================================================================
+   Quarto Studio — Elevated Notion.so Design System (Light & Dark)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --qs-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --qs-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --qs-radius-sm: 6px;
+  --qs-radius-md: 10px;
+  --qs-radius-lg: 14px;
+  --qs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Mode Tokens */
+:root,
+body.quarto-light,
+[data-bs-theme="light"] {
+  --qs-bg: #ffffff;
+  --qs-surface: #f7f6f3;
+  --qs-surface-raised: #ffffff;
+  --qs-ink: #37352f;
+  --qs-ink-secondary: #5c5b57;
+  --qs-ink-muted: #787774;
+  --qs-border: #ebeae6;
+  --qs-border-strong: #d8d6cf;
+  --qs-hover: rgba(55, 53, 47, 0.055);
+  --qs-accent: #0b6e99;
+  --qs-accent-hover: #084f6e;
+  --qs-accent-soft: rgba(11, 110, 153, 0.1);
+  --qs-code-bg: #f7f6f3;
+  --qs-code-ink: #c93b3b;
+  --qs-tag-bg: rgba(227, 226, 224, 0.55);
+  --qs-nav-bg: rgba(255, 255, 255, 0.86);
+  --qs-selection-bg: rgba(11, 110, 153, 0.18);
+  --qs-shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.04), 0 1px 4px rgba(15, 15, 15, 0.04);
+  --qs-shadow-md: 0 6px 20px rgba(15, 15, 15, 0.07), 0 1px 3px rgba(15, 15, 15, 0.05);
+  --qs-scrollbar-thumb: #c9c7c0;
+  --qs-scrollbar-track: #f7f6f3;
+
+  /* Backward-compatible aliases for existing Notion theme classes */
+  --notion-font: var(--qs-font-sans);
+  --notion-bg: var(--qs-bg);
+  --notion-text: var(--qs-ink);
+  --notion-text-muted: var(--qs-ink-muted);
+  --notion-surface: var(--qs-surface);
+  --notion-border: var(--qs-border);
+  --notion-hover: var(--qs-hover);
+  --notion-link: var(--qs-ink);
+  --notion-link-hover: var(--qs-accent);
+  --notion-code-bg: var(--qs-code-bg);
+  --notion-code-color: var(--qs-code-ink);
+  --notion-tag-bg: var(--qs-tag-bg);
+  --notion-nav-bg: var(--qs-nav-bg);
+}
+
+/* Dark Mode Tokens */
+body.quarto-dark,
+[data-bs-theme="dark"] {
+  --qs-bg: #191919;
+  --qs-surface: #212121;
+  --qs-surface-raised: #262626;
+  --qs-ink: #e2e2e0;
+  --qs-ink-secondary: #b7b6b2;
+  --qs-ink-muted: #9b9a97;
+  --qs-border: #2f2f2f;
+  --qs-border-strong: #434343;
+  --qs-hover: rgba(255, 255, 255, 0.06);
+  --qs-accent: #6ab3de;
+  --qs-accent-hover: #93cae9;
+  --qs-accent-soft: rgba(106, 179, 222, 0.14);
+  --qs-code-bg: #232323;
+  --qs-code-ink: #ff857a;
+  --qs-tag-bg: rgba(255, 255, 255, 0.08);
+  --qs-nav-bg: rgba(25, 25, 25, 0.86);
+  --qs-selection-bg: rgba(106, 179, 222, 0.28);
+  --qs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.2);
+  --qs-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --qs-scrollbar-thumb: #525252;
+  --qs-scrollbar-track: #1f1f1f;
+}
+
+/* Keep native browser chrome (scrollbars, inputs) synced with Quarto's active toggle */
+html:has(body.quarto-light) {
+  color-scheme: light;
+}
+
+html:has(body.quarto-dark) {
+  color-scheme: dark;
+}
+
+html {
+  accent-color: var(--qs-accent);
+  scrollbar-color: var(--qs-scrollbar-thumb) var(--qs-scrollbar-track);
+}
+
+/* ==========================================================================
+   Reading Progress Bar (Scroll-Driven CSS Animation + Graceful Fallback)
+   ========================================================================== */
+#reading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2.5px;
+  background: var(--qs-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1080;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes qs-grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    #reading-progress {
+      animation: qs-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #reading-progress {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Base Document & Typography
+   ========================================================================== */
+body {
+  font-family: var(--qs-font-sans);
+  background-color: var(--qs-bg);
+  color: var(--qs-ink);
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: -0.008em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background-color: var(--qs-selection-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--qs-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Fluid, WCAG-compliant heading scale (max <= 2.5x min) */
+h1, .title {
+  font-size: clamp(1.85rem, 1.45rem + 1.5vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--qs-ink);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-top: 2.25rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--qs-border);
+  text-wrap: balance;
+  color: var(--qs-ink);
+}
+
+h3 {
+  font-size: clamp(1.12rem, 1.04rem + 0.35vw, 1.3rem);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin-top: 1.65rem;
+  text-wrap: balance;
+  color: var(--qs-ink);
+}
+
+h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--qs-ink);
+}
+
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+/* Optimal reading measure for article prose */
+main.content > p,
+main.content section > p,
+main.content section > ul,
+main.content section > ol,
+main.content section > blockquote {
+  max-width: 72ch;
+}
+
+/* Links */
+a {
+  color: var(--qs-accent);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.15s var(--qs-ease);
+}
+
+a:hover {
+  color: var(--qs-accent-hover);
+  text-decoration: underline;
+}
+
+main.content p a,
+main.content li a {
+  text-decoration: underline;
+  text-decoration-color: var(--qs-border-strong);
+}
+
+main.content p a:hover,
+main.content li a:hover {
+  text-decoration-color: var(--qs-accent);
+}
+
+/* ==========================================================================
+   Sticky Translucent Navbar
+   ========================================================================== */
+.navbar {
+  background-color: var(--qs-nav-bg) !important;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--qs-border) !important;
+  box-shadow: none !important;
+  padding-block: 0.5rem;
+}
+
+.navbar .navbar-brand {
+  color: var(--qs-ink) !important;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  font-size: 1.05rem;
+}
+
+.navbar .nav-link {
+  color: var(--qs-ink-secondary) !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-radius: var(--qs-radius-sm);
+  padding: 0.35rem 0.7rem !important;
+  transition: background-color 0.15s var(--qs-ease), color 0.15s var(--qs-ease);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  background-color: var(--qs-hover) !important;
+  color: var(--qs-ink) !important;
+  text-decoration: none;
+}
+
+.navbar .quarto-color-scheme-toggle,
+.navbar .aa-DetachedSearchButton {
+  color: var(--qs-ink-secondary) !important;
+  border-radius: var(--qs-radius-sm);
+}
+
+/* ==========================================================================
+   Minimalist Hero Banner
+   ========================================================================== */
+.hero-banner {
+  padding: clamp(1.75rem, 1.2rem + 2.2vw, 3rem) clamp(1.4rem, 1rem + 2vw, 2.5rem);
+  background: var(--qs-surface);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius-lg);
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--qs-accent);
+  background: var(--qs-accent-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.hero-banner h1 {
+  margin-top: 0;
+  margin-bottom: 0.55rem;
+  border: none;
+  padding: 0;
+}
+
+.hero-banner h3,
+.hero-banner .hero-subtitle {
+  color: var(--qs-ink-muted);
+  font-weight: 420;
+  font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--qs-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 550;
+  border: 1px solid var(--qs-border-strong);
+  color: var(--qs-ink) !important;
+  background: var(--qs-surface-raised);
+  text-decoration: none !important;
+  transition: transform 0.15s var(--qs-ease), background-color 0.15s var(--qs-ease), border-color 0.15s var(--qs-ease);
+}
+
+.hero-btn:hover {
+  background: var(--qs-hover);
+  border-color: var(--qs-ink-muted);
+  transform: translateY(-1px);
+}
+
+.hero-btn-primary {
+  background: var(--qs-ink);
+  color: var(--qs-bg) !important;
+  border-color: var(--qs-ink);
+}
+
+.hero-btn-primary:hover {
+  background: var(--qs-accent);
+  border-color: var(--qs-accent);
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Notion-Style Navigation & Feature Cards
+   ========================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.feature-card,
+.course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius-md);
+  padding: 1.25rem 1.3rem;
+  background-color: var(--qs-surface-raised);
+  box-shadow: var(--qs-shadow-sm);
+  transition: transform 0.18s var(--qs-ease), border-color 0.18s var(--qs-ease), background-color 0.18s var(--qs-ease), box-shadow 0.18s var(--qs-ease);
+}
+
+.feature-card:hover,
+.course-card:hover {
+  background-color: var(--qs-surface);
+  border-color: var(--qs-border-strong);
+  box-shadow: var(--qs-shadow-md);
+  transform: translateY(-2px);
+}
+
+.feature-card h3,
+.course-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 620;
+  color: var(--qs-ink);
+}
+
+.feature-card h3 a,
+.course-card h3 a {
+  color: var(--qs-ink);
+  text-decoration: none;
+}
+
+/* Make entire card clickable via stretched link pattern */
+.feature-card h3 a::after,
+.course-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.feature-card h3 a:hover,
+.course-card h3 a:hover {
+  color: var(--qs-accent);
+  text-decoration: none;
+}
+
+.feature-card p,
+.course-card p {
+  color: var(--qs-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Title Block, Metadata, Sidebar & TOC
+   ========================================================================== */
+#title-block-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--qs-border);
+}
+
+#title-block-header .subtitle {
+  color: var(--qs-ink-muted);
+  font-size: 1.1rem;
+  margin-top: 0.4rem;
+}
+
+.quarto-title-meta {
+  color: var(--qs-ink-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quarto-title-meta-heading {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--qs-ink-muted);
+}
+
+.quarto-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.quarto-category {
+  background-color: var(--qs-tag-bg) !important;
+  color: var(--qs-ink-secondary) !important;
+  border: 1px solid var(--qs-border) !important;
+  border-radius: 999px !important;
+  padding: 0.16rem 0.65rem !important;
+  font-size: 0.76rem !important;
+  font-weight: 500;
+  text-transform: none !important;
+  opacity: 1 !important;
+}
+
+#quarto-sidebar,
+.sidebar {
+  background-color: var(--qs-bg) !important;
+  border-right: 1px solid var(--qs-border) !important;
+}
+
+#quarto-margin-sidebar .toc-title,
+#TOC #toc-title {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--qs-ink-muted);
+}
+
+#quarto-margin-sidebar .nav-link,
+.toc-actions .nav-link {
+  color: var(--qs-ink-muted) !important;
+  font-size: 0.86rem;
+  border-left: 2px solid transparent;
+  padding-left: 0.65rem;
+  transition: color 0.15s var(--qs-ease), border-color 0.15s var(--qs-ease);
+}
+
+#quarto-margin-sidebar .nav-link:hover {
+  color: var(--qs-ink) !important;
+}
+
+#quarto-margin-sidebar .nav-link.active {
+  color: var(--qs-accent) !important;
+  border-left-color: var(--qs-accent) !important;
+  font-weight: 580;
+}
+
+/* ==========================================================================
+   Code Blocks, Inline Code, Keyboard Badges & Blockquotes
+   ========================================================================== */
+code {
+  font-family: var(--qs-font-mono);
+  background-color: var(--qs-code-bg);
+  color: var(--qs-code-ink);
+  padding: 0.14em 0.38em;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+
+div.sourceCode {
+  background-color: var(--qs-code-bg) !important;
+  border: 1px solid var(--qs-border) !important;
+  border-radius: var(--qs-radius-md) !important;
+  margin-block: 1.25rem !important;
+  overflow: hidden;
+}
+
+.code-with-filename .code-with-filename-file {
+  background-color: var(--qs-surface) !important;
+  border-bottom: 1px solid var(--qs-border) !important;
+  padding: 0.45rem 0.9rem !important;
+  font-family: var(--qs-font-mono);
+  font-size: 0.8rem;
+  color: var(--qs-ink-secondary);
+}
+
+pre {
+  background-color: var(--qs-code-bg) !important;
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius-md);
+  padding: 1rem 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+div.sourceCode pre {
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+pre code {
+  color: var(--qs-ink) !important;
+  background: transparent !important;
+  padding: 0;
+  font-size: inherit;
+}
+
+kbd {
+  font-family: var(--qs-font-mono);
+  font-size: 0.8em;
+  padding: 0.14em 0.45em;
+  border-radius: 5px;
+  background: var(--qs-surface);
+  color: var(--qs-ink);
+  border: 1px solid var(--qs-border-strong);
+  box-shadow: 0 1px 0 var(--qs-border-strong);
+}
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.75rem 1.2rem;
+  border-left: 3px solid var(--qs-accent);
+  background: var(--qs-surface);
+  border-radius: 0 var(--qs-radius-sm) var(--qs-radius-sm) 0;
+  color: var(--qs-ink-secondary);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--qs-border);
+  margin: 2.25rem 0;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Callouts (Notion-Style Tinted Blocks)
+   ========================================================================== */
+.callout {
+  border-radius: var(--qs-radius-md) !important;
+  border: 1px solid var(--qs-border) !important;
+  border-left-width: 3.5px !important;
+  background-color: var(--qs-surface) !important;
+  margin-block: 1.4rem !important;
+  box-shadow: var(--qs-shadow-sm);
+}
+
+.callout .callout-header {
+  background-color: transparent !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Tables & Math Overflow Protection
+   ========================================================================== */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius-md);
+  overflow: hidden;
+  color: var(--qs-ink);
+}
+
+th, td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--qs-border);
+  border-right: 1px solid var(--qs-border);
+  text-align: start;
+}
+
+th:last-child, td:last-child {
+  border-right: none;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+th {
+  background-color: var(--qs-surface) !important;
+  font-weight: 620;
+  text-wrap: balance;
+  color: var(--qs-ink);
+}
+
+tbody tr:hover {
+  background-color: var(--qs-hover);
+}
+
+.math.display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35rem;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Listings, Filters & Search Controls
+   ========================================================================== */
+input.form-control,
+.form-select,
+.quarto-listing-filter,
+#quarto-search input,
+.search-input {
+  background-color: var(--qs-surface) !important;
+  border: 1px solid var(--qs-border) !important;
+  color: var(--qs-ink) !important;
+  border-radius: var(--qs-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+input.form-control:focus,
+.form-select:focus {
+  border-color: var(--qs-accent) !important;
+}
+
+.quarto-post {
+  border-bottom: 1px solid var(--qs-border) !important;
+  padding-block: 1.15rem !important;
+  margin-bottom: 0 !important;
+}
+
+.quarto-post .listing-title {
+  font-weight: 620;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+}
+
+.quarto-post .listing-title a {
+  color: var(--qs-ink);
+}
+
+.quarto-post .listing-title a:hover {
+  color: var(--qs-accent);
+  text-decoration: none;
+}
+
+.quarto-post .listing-description {
+  color: var(--qs-ink-secondary);
+  font-size: 0.93rem;
+}
+
+.quarto-post .listing-date,
+.quarto-post .listing-reading-time {
+  color: var(--qs-ink-muted);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quarto-listing-category {
+  background-color: var(--qs-tag-bg) !important;
+  color: var(--qs-ink-secondary) !important;
+  border-radius: 999px !important;
+  padding: 0.2rem 0.65rem !important;
+  font-size: 0.82rem !important;
+  border: 1px solid var(--qs-border);
+  transition: background-color 0.15s var(--qs-ease), color 0.15s var(--qs-ease);
+}
+
+.quarto-listing-category:hover,
+.quarto-listing-category.active {
+  background-color: var(--qs-accent-soft) !important;
+  color: var(--qs-accent) !important;
+  border-color: var(--qs-accent);
+}
+
+/* ==========================================================================
+   Figures, Images & Mermaid Diagrams
+   ========================================================================== */
+figure,
+.quarto-figure,
+.quarto-float-fig,
+.quarto-figure-center {
+  margin: 1.85rem auto !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 100% !important;
+}
+
+figure img,
+.figure-img,
+.quarto-figure img,
+.cell-output-display img,
+.quarto-float-fig img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: var(--qs-radius-md);
+  border: 1px solid var(--qs-border);
+  box-shadow: var(--qs-shadow-sm);
+  transition: box-shadow 0.2s var(--qs-ease), transform 0.2s var(--qs-ease);
+}
+
+figure img:hover,
+.figure-img:hover {
+  box-shadow: var(--qs-shadow-md);
+}
+
+figcaption,
+.figure-caption,
+.quarto-float-caption {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--qs-ink-muted);
+  margin-top: 0.65rem;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 65ch;
+}
+
+/* Mermaid Diagrams */
+.cell-output-display:has(.mermaid),
+figure:has(.mermaid),
+.mermaid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 1.75rem auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  background-color: var(--qs-surface) !important;
+  padding: 1.25rem !important;
+  border: 1px solid var(--qs-border) !important;
+  border-radius: var(--qs-radius-md) !important;
+}
+
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.mermaid svg text,
+.mermaid svg .nodeLabel,
+.mermaid svg .edgeLabel {
+  font-family: var(--qs-font-sans) !important;
+  fill: var(--qs-ink) !important;
+  color: var(--qs-ink) !important;
+}
+
+body.quarto-dark .mermaid svg .node rect,
+body.quarto-dark .mermaid svg .node polygon,
+body.quarto-dark .mermaid svg .node circle {
+  fill: #272727 !important;
+  stroke: #525252 !important;
+}
+
+body.quarto-dark .mermaid svg .cluster rect {
+  fill: #1c1c1c !important;
+  stroke: #3c3c3c !important;
+}
+
+body.quarto-dark .mermaid svg .edgePath .path,
+body.quarto-dark .mermaid svg .flowchart-link {
+  stroke: #8e8e8e !important;
+}
+
+body.quarto-dark .mermaid svg .marker {
+  fill: #8e8e8e !important;
+  stroke: #8e8e8e !important;
+}
+
+/* ==========================================================================
+   Footer & Toast Feedback
+   ========================================================================== */
+footer.footer,
+.nav-footer {
+  background-color: var(--qs-bg) !important;
+  border-top: 1px solid var(--qs-border) !important;
+  color: var(--qs-ink-muted) !important;
+  padding-block: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.nav-footer a {
+  color: var(--qs-ink-muted) !important;
+}
+
+.nav-footer a:hover {
+  color: var(--qs-ink) !important;
+}
+
+.qs-toast {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--qs-radius-sm);
+  background: var(--qs-ink);
+  color: var(--qs-bg);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: var(--qs-shadow-md);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  z-index: 1090;
+  transition: opacity 0.2s var(--qs-ease), transform 0.2s var(--qs-ease);
+}
+
+.qs-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Accessibility & Print Stylesheet
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  figure img,
+  .figure-img,
+  .quarto-figure img {
+    max-height: 360px;
+  }
+}
+
+@media print {
+  #reading-progress,
+  .navbar,
+  #quarto-sidebar,
+  #quarto-margin-sidebar,
+  #quarto-back-to-top,
+  .code-copy-button,
+  .code-tools-button,
+  .anchorjs-link,
+  footer.footer,
+  .qs-toast {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+  }
+
+  pre, div.sourceCode, .callout, table {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

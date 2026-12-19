@@ -1,0 +1,53 @@
+---
+title: "Publishing Workflow: Drafts, Freeze Caching & Fast Local Previews"
+description: "How to manage drafts safely, separate public sites from private notes, and scale cleanly to hundreds of Quarto articles."
+date: "2026-12-17"
+categories: [Workflow, DevOps, Guide]
+---
+
+## Creating a New Article
+
+Use the built-in post generator to scaffold a clean directory and frontmatter block:
+
+```bash
+python3 scripts/new_post.py "Building Fast Static Sites" \
+  --subtitle "Practical lessons from managing dozens of Quarto sites" \
+  --categories "Quarto,Engineering" \
+  --draft
+```
+
+This creates `posts/building-fast-static-sites/index.qmd` with today's date and `draft: true` so it stays hidden from production listings until you are ready to publish.
+
+## Managing Drafts vs. Published Articles
+
+Quarto's built-in draft lifecycle is controlled by a single YAML key:
+
+- **Draft state (`draft: true`)**: Excluded from `_site/`, search indexes, listings, and the RSS feed.
+- **Published state (`draft: false` or key removed)**: Rendered into HTML, indexed for search, and added to listings and RSS.
+
+::: {.callout-caution}
+### Keep Credentials & Private Keys Out of Public Repos
+Never commit unredacted passwords, private API keys, or restricted course solutions to a public site repository—even inside `draft: true` files, because the raw `.qmd` source remains visible in git history. Keep sensitive drafts in a separate private companion repository (`<repo>-drafts`).
+:::
+
+## Scaling Beyond 100+ Articles
+
+When a repository grows large or includes heavy numerical notebooks:
+
+1. Keep `execute: freeze: auto` enabled in `_quarto.yml` and commit `_freeze/`.
+2. Render single articles incrementally during editing:
+   ```bash
+   quarto render posts/your-post-slug/index.qmd
+   ```
+3. Serve the precompiled `_site/` directory with zero startup latency:
+   ```bash
+   ./scripts/serve_site.sh
+   ```
+
+## Dual-Remote Sync Pattern
+
+If you maintain a public deployment repository (`origin`) alongside a private backup or mirror (`private`), push both together so neither drifts:
+
+```bash
+git push origin main && git push private main
+```

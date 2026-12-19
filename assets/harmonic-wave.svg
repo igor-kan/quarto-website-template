@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Damped harmonic oscillator wave with exponential decay envelope">
+  <rect width="760" height="360" rx="10" fill="#ffffff"/>
+  <g stroke="#ebeae6" stroke-width="1">
+    <line x1="70" y1="60" x2="710" y2="60"/>
+    <line x1="70" y1="120" x2="710" y2="120"/>
+    <line x1="70" y1="180" x2="710" y2="180" stroke="#c9c7c0" stroke-width="1.3"/>
+    <line x1="70" y1="240" x2="710" y2="240"/>
+    <line x1="70" y1="300" x2="710" y2="300"/>
+    <line x1="70" y1="50" x2="70" y2="310" stroke="#c9c7c0" stroke-width="1.3"/>
+    <line x1="230" y1="50" x2="230" y2="310"/>
+    <line x1="390" y1="50" x2="390" y2="310"/>
+    <line x1="550" y1="50" x2="550" y2="310"/>
+    <line x1="710" y1="50" x2="710" y2="310"/>
+  </g>
+  <!-- Upper & Lower Exponential Decay Envelopes -->
+  <path d="M 70 72 C 165 92, 265 124, 390 148 C 505 166, 610 173, 710 177" fill="none" stroke="#d9730d" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+  <path d="M 70 288 C 165 268, 265 236, 390 212 C 505 194, 610 187, 710 183" fill="none" stroke="#d9730d" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+  <!-- Damped Sinusoid -->
+  <path d="M 70 72
+           C 88 72, 97 180, 110 180
+           C 123 180, 134 268, 150 268
+           C 166 268, 177 180, 190 180
+           C 203 180, 214 108, 230 108
+           C 246 108, 257 180, 270 180
+           C 283 180, 294 239, 310 239
+           C 326 239, 337 180, 350 180
+           C 363 180, 374 134, 390 134
+           C 406 134, 417 180, 430 180
+           C 443 180, 454 216, 470 216
+           C 486 216, 497 180, 510 180
+           C 523 180, 534 152, 550 152
+           C 566 152, 577 180, 590 180
+           C 603 180, 614 201, 630 201
+           C 646 201, 657 180, 670 180
+           C 683 180, 694 166, 710 166"
+        fill="none" stroke="#0b6e99" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Labels & Legend -->
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#37352f">
+    <text x="70" y="34" font-size="15" font-weight="600">Underdamped Harmonic Oscillator — x(t) = A·e^(−γt)·cos(ωt)</text>
+    <text x="390" y="342" font-size="12" fill="#787774" text-anchor="middle">Time t (dimensionless units)</text>
+    <text x="26" y="184" font-size="12" fill="#787774" transform="rotate(-90 26 184)" text-anchor="middle">Displacement x(t)</text>
+  </g>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5c5b57">
+    <line x1="510" y1="80" x2="536" y2="80" stroke="#0b6e99" stroke-width="2.8"/>
+    <text x="544" y="84">Oscillation x(t)</text>
+    <line x1="510" y1="100" x2="536" y2="100" stroke="#d9730d" stroke-width="1.8" stroke-dasharray="6 5"/>
+    <text x="544" y="104">Decay envelope ±A·e^(−γt)</text>
+  </g>
+</svg>

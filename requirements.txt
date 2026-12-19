@@ -1,0 +1,9 @@
+# Optional Python dependencies for executable computational Quarto cells.
+# Uncomment the packages you need when rendering live Python code blocks
+# (paired with `execute: freeze: auto` in `_quarto.yml` for fast CI builds).
+#
+# jupyter>=1.1
+# numpy>=2.0
+# matplotlib>=3.9
+# scipy>=1.14
+# sympy>=1.13
