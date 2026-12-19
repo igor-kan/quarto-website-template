@@ -17,10 +17,10 @@ toc: true
 
 | Category | Included Capabilities |
 | :--- | :--- |
-| **Design & Theme** | Compiled Light & Dark Sass themes, OS theme detection (`respect-user-color-scheme`), synced native scrollbars & form controls, fluid `clamp()` typography. |
-| **Reading Experience** | Scroll-driven reading progress bar, balanced headlines (`text-wrap: balance`), `72ch` prose measure, section link copy toast, lightbox image zoom, and clean print CSS. |
-| **Navigation & Discovery** | Overlay search triggered with <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>, breadcrumbs, back-to-top navigation, RSS feed (`posts/index.xml`), and Open Graph metadata. |
-| **Developer Workflow** | `scripts/init_site.py` site bootstrapper, `scripts/new_post.py` post generator, `Makefile` targets, `freeze: auto`, and cached GitHub Actions CI/CD. |
+| **Design & Theme** | Compiled Light & Dark Sass themes, OS theme detection (`respect-user-color-scheme`), synced native scrollbars & controls, cross-document `@view-transition`, and Open Graph social preview card. |
+| **Reading Experience** | Scroll-driven reading progress bar, balanced headlines (`text-wrap: balance`), `72ch` prose measure, hover citations & BibTeX (`references.bib`), section link copy toast, lightbox zoom, and print CSS. |
+| **Navigation & Discovery** | Keyboard shortcuts (<kbd>/</kbd> search, <kbd>t</kbd> theme, <kbd>g</kbd> chords, <kbd>?</kbd> help modal), breadcrumbs, back-to-top navigation, RSS feed (`posts/index.xml`), and custom `404.qmd`. |
+| **Developer Workflow** | `scripts/init_site.py` (`blog`/`course`/`docs` presets), `scripts/new_post.py`, `scripts/audit_site.py` link/HTML auditor, `tests/test_scripts.py`, `Makefile`, and zero-touch GitHub Pages CI/CD. |
 
 ## Colophon
 

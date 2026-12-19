@@ -37,5 +37,5 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      - name: Verify site render and required outputs
+      - name: Run script tests, render site, and audit outputs
         run: make check

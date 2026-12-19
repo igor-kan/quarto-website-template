@@ -1,6 +1,7 @@
 ---
 pagetitle: "Quarto Studio — Minimalist Quarto Website Template"
 page-layout: full
+title-block-style: none
 toc: false
 listing:
   id: recent-posts

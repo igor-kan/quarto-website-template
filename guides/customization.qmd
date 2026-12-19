@@ -15,8 +15,17 @@ python3 scripts/init_site.py \
   --subtitle "Notes on systems, math, and software engineering" \
   --author "Your Name" \
   --github-user "your-username" \
-  --repo "my-technical-blog"
+  --repo "my-technical-blog" \
+  --preset blog
 ```
+
+Choose from three built-in site presets via `--preset`:
+
+| Preset | Best For | Generated Structure |
+| :--- | :--- | :--- |
+| `blog` (default) | Personal blogs, essays, research notes | Minimalist hero + recent posts + `posts/` archive & RSS |
+| `course` | University courses & study hubs | Course navbar, `notes/`, `problems/`, `reference/`, and schedule roadmap |
+| `docs` | Engineering handbooks & documentation | Documentation-first hero, `guides/` table hub, and changelog |
 
 Pass `--clean-demo` if you also want to remove the starter showcase posts and begin with a blank archive.
 
@@ -43,6 +52,27 @@ By default, `execute.freeze: auto` is enabled in `_quarto.yml`:
 ### Zero-Lag Preview for Large Archives
 When a site grows to hundreds of articles, use `./scripts/precompile.sh` followed by `./scripts/serve_site.sh` (`http://localhost:4200`) instead of `quarto preview` for instant static navigation.
 :::
+
+## Reader Keyboard Shortcuts
+
+Every rendered page includes lightweight keyboard navigation (ignored when typing inside inputs):
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open site search overlay |
+| <kbd>t</kbd> | Toggle light / dark theme |
+| <kbd>g</kbd> then <kbd>h</kbd> / <kbd>p</kbd> / <kbd>g</kbd> / <kbd>a</kbd> | Jump to Home, Posts, Guides, or About |
+| <kbd>?</kbd> | Open keyboard shortcuts help dialog |
+
+## Quality Checks & Auditing
+
+Before pushing changes, run:
+
+```bash
+make check
+```
+
+This runs the `unittest` suite (`tests/test_scripts.py`), renders the full Quarto website, and executes `scripts/audit_site.py` to check for broken internal links, missing images, invalid RSS/sitemap XML, missing `<title>`/`<h1>` metadata, and leaked drafts.
 
 ## Deploying to GitHub Pages
 

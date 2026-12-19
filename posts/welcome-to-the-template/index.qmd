@@ -13,7 +13,8 @@ Key upgrades built into every page:
 
 - **Native Light & Dark Mode**: Respects the visitor's OS preference automatically (`respect-user-color-scheme: true`), syncs browser scrollbars and form controls via `color-scheme`, and avoids white flash on page load.
 - **Scroll-Driven Reading Progress**: Driven natively by CSS `animation-timeline: scroll()` on modern browsers (with a lightweight passive fallback and full `prefers-reduced-motion` support).
-- **Keyboard-First Navigation**: Press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> anywhere to jump straight into the search overlay, or click any heading link icon to copy its direct anchor URL.
+- **Keyboard-First Navigation**: Press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> to search, <kbd>t</kbd> to toggle light/dark mode, <kbd>?</kbd> to view all keyboard shortcuts, or click any heading link icon to copy its direct anchor URL.
+- **Smooth Page Transitions**: Cross-document `@view-transition` animations keep navigation between articles seamless while respecting `prefers-reduced-motion`.
 - **Print-Ready Output**: Open your browser's print dialog (<kbd>Ctrl</kbd>+<kbd>P</kbd>) to get a clean, chrome-free PDF with intact code blocks and equations.
 
 ## Callout Blocks
@@ -82,3 +83,14 @@ flowchart LR
 | Scaffolding | Manual copy-paste | `init_site.py`, `new_post.py`, and `Makefile` |
 
 > "Good typography is invisible until you try to read for an hour without it."
+
+## Collapsible Notion Toggles
+
+<details>
+<summary>Click to expand template quick-reference checklist</summary>
+
+- Run `python3 scripts/init_site.py --preset course ...` for university course hubs or `--preset docs` for engineering docs.
+- Run `make check` before pushing to verify zero broken links, valid RSS XML, and clean HTML metadata.
+- Press <kbd>?</kbd> anywhere on the site to view all keyboard shortcuts.
+
+</details>

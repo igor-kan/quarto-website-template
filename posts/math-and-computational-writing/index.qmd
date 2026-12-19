@@ -33,7 +33,7 @@ As shown in @fig-wave, the oscillation frequency $\omega = \sqrt{\omega_0^2 - \g
 | :--- | :---: | :---: | :--- |
 | Forward Euler (FTCS) | $\mathcal{O}(\Delta t)$ | $\mathcal{O}(\Delta x^2)$ | $\alpha \Delta t / \Delta x^2 \le \frac{1}{2}$ |
 | Backward Euler (BTCS) | $\mathcal{O}(\Delta t)$ | $\mathcal{O}(\Delta x^2)$ | Unconditionally stable |
-| Crank–Nicolson | $\mathcal{O}(\Delta t^2)$ | $\mathcal{O}(\Delta x^2)$ | Unconditionally stable |
+| Crank–Nicolson [@crank1947practical] | $\mathcal{O}(\Delta t^2)$ | $\mathcal{O}(\Delta x^2)$ | Unconditionally stable |
 
 : Common finite-difference discretizations for @eq-heat. {#tbl-methods}
 
@@ -57,5 +57,10 @@ if __name__ == "__main__":
 
 ::: {.callout-important}
 ### Reproducible Execution with `freeze: auto`
-To turn any code fence into an executable cell, switch ```` ```python ```` to ```` ```{python} ```` and uncomment `jupyter` + `numpy` in `requirements.txt`. Quarto freezes execution outputs under `_freeze/` so CI builds stay deterministic and fast.
+In the spirit of literate programming [@knuth1984literate], Quarto [@allaire2024quarto] lets you combine prose, equations, and executable computations in a single source document. Switch ```` ```python ```` to ```` ```{python} ```` and uncomment `jupyter` + `numpy` in `requirements.txt` to execute cells live and cache outputs in `_freeze/`.
+:::
+
+## References
+
+::: {#refs}
 :::

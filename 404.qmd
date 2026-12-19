@@ -1,6 +1,7 @@
 ---
-title: "Page Not Found"
+pagetitle: "404 — Page Not Found"
 page-layout: full
+title-block-style: none
 toc: false
 search: false
 ---

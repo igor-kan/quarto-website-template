@@ -14,30 +14,32 @@ A refined, Notion-inspired **Quarto website template** designed for technical bl
 - **OS Theme Auto-Detection**: `respect-user-color-scheme: true`, `<meta name="color-scheme" content="light dark">`, and synced native browser scrollbars and controls (`html:has(body.quarto-light/dark)`).
 - **Modern CSS Scroll Progress Bar**: Driven natively by `animation-timeline: scroll(root block)` inside `@supports` + `@media (prefers-reduced-motion: no-preference)`, with a minimal passive JS fallback for older browsers.
 - **Fluid Accessible Typography**: `clamp()` heading scale (WCAG 1.4.4 zoom-safe), `text-wrap: balance` on headings, `text-wrap: pretty` on body copy, `72ch` prose measure, and `tabular-nums` in tables/dates.
-- **Editorial Components**: Minimalist hero banner, stretched-link navigation cards (`.feature-card` & `.course-card`), Notion-style callouts, Mermaid diagrams with dark-mode contrast, MathJax horizontal scroll protection, `lightbox: true` click-to-zoom images, and a clean `@media print` stylesheet.
+- **Cross-Document View Transitions**: Smooth native MPA page transitions via `@view-transition { navigation: auto; }` with `prefers-reduced-motion` safety and `<link rel="expect" href="#quarto-header" blocking="render">`.
+- **Editorial Components & Academic Writing**: Minimalist hero banner, stretched-link navigation cards (`.feature-card` & `.course-card`), Notion-tinted callouts, `<details>` toggles, BibTeX citations (`references.bib`) with hover previews, dark-mode Mermaid diagrams, MathJax overflow protection, `lightbox: true` zoom, and `@media print` CSS.
 
 ### Discovery, Navigation & UX
-- **Keyboard-First Search**: Overlay search triggered with `/` or `Ctrl/Cmd + K`.
+- **Keyboard-First Reader Shortcuts**: `/` or `Ctrl/Cmd + K` (search), `t` (toggle light/dark theme), `g h` / `g p` / `g g` / `g a` (quick navigation), and `?` (accessible `<dialog>` shortcuts sheet).
 - **Direct Section Links**: Clicking any heading anchor copies its permalink to the clipboard with a subtle live-region toast.
-- **Syndication & Social Previews**: Built-in RSS feed (`posts/index.xml`), Open Graph & Twitter card metadata, SVG favicon, breadcrumbs, back-to-top navigation, and a custom `404.qmd`.
+- **Syndication & Social Previews**: Built-in RSS feed (`posts/index.xml`), custom `1200×630` Open Graph & Twitter preview card (`assets/og-card.png`), geometric SVG favicon, breadcrumbs, back-to-top navigation, and custom `404.qmd`.
 
-### Developer Experience & CI/CD
-- **`scripts/init_site.py`**: Rebrand `_quarto.yml`, `index.qmd`, and `posts/` metadata in one command (with optional `--clean-demo`).
-- **`scripts/new_post.py`**: Scaffold dated, slugified articles under `posts/<slug>/index.qmd` with `--categories` and `--draft`.
-- **Fast Local Scaling**: `execute.freeze: auto`, `./scripts/precompile.sh`, `./scripts/serve_site.sh` (`http://localhost:4200`), and `Makefile` shortcuts.
-- **Smart GitHub Actions**: `.github/workflows/publish.yml` skips heavy Python installs when `requirements.txt` has no active packages, uses pip caching when enabled, and cancels superseded builds automatically; `.github/workflows/ci-check.yml` verifies every Pull Request.
+### Developer Experience, Presets & QA
+- **Multi-Archetype Bootstrapper (`scripts/init_site.py`)**: Choose `--preset blog`, `--preset course` (generates `notes/`, `problems/`, `reference/`, and course roadmap), or `--preset docs` in one command.
+- **Post Scaffolder (`scripts/new_post.py`)**: Scaffold dated, slugified articles under `posts/<slug>/index.qmd` with `--categories` and `--draft`.
+- **Automated Site Auditor & Test Suite**: `scripts/audit_site.py` checks rendered HTML metadata, broken internal links/images, RSS/sitemap XML, and draft leaks; `tests/test_scripts.py` tests every script and preset (`make check`).
+- **Zero-Touch GitHub Actions CI/CD**: `.github/workflows/publish.yml` auto-initializes `gh-pages` on fresh template clones, skips Python setup unless `requirements.txt` has active packages, and deploys in ~25 seconds; `.github/workflows/ci-check.yml` runs `make check` on Pull Requests.
 
 ---
 
 ## Quick Start
 
-### 1. Create a Repository from This Template
+### 1. Clone This Repository
 
-Click **Use this template** on GitHub, or clone directly:
+Clone the repository and re-initialize git for your new site:
 
 ```bash
 git clone https://github.com/igor-kan/quarto-website-template.git my-site
 cd my-site
+rm -rf .git && git init -b main
 ```
 
 ### 2. Bootstrap Your Site Metadata
@@ -49,8 +51,11 @@ python3 scripts/init_site.py \
   --author "Your Name" \
   --github-user "your-username" \
   --repo "my-site" \
+  --preset blog \
   --clean-demo
 ```
+
+> Use `--preset course` for university course hubs or `--preset docs` for technical documentation sites.
 
 ### 3. Write & Preview Locally
 

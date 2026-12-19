@@ -1,5 +1,6 @@
 freeze: auto
 author: "Igor Kan"
 toc: true
+code-tools: true
 page-layout: article
 title-block-banner: false

@@ -12,7 +12,7 @@ project:
 execute:
   freeze: auto
 
-author: "Igor Kan"
+bibliography: references.bib
 
 website:
   title: "Quarto Studio"
@@ -21,8 +21,11 @@ website:
   repo-actions: [source, issue]
   description: "A minimalist Notion-inspired Quarto website template for essays, technical writing, research notes, and course hubs."
   favicon: assets/favicon.svg
-  open-graph: true
-  twitter-card: true
+  open-graph:
+    image: assets/og-card.png
+  twitter-card:
+    image: assets/og-card.png
+    card-style: summary_large_image
   back-to-top-navigation: true
   bread-crumbs: true
   search:
@@ -48,7 +51,7 @@ website:
         href: https://github.com/igor-kan/quarto-website-template
         aria-label: GitHub Repository
   page-footer:
-    border: true
+    border: false
     left: "© 2026 Igor Kan"
     right:
       - text: "RSS"
@@ -76,11 +79,13 @@ format:
     link-external-newwindow: true
     html-math-method: mathjax
     code-fold: show
-    code-tools: true
+    code-tools: false
     code-copy: true
     code-overflow: wrap
     code-line-numbers: true
     lightbox: true
+    citations-hover: true
+    footnotes-hover: true
     date-format: "YYYY-MM-DD"
     fig-align: center
     fig-responsive: true

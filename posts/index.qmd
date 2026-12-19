@@ -1,6 +1,8 @@
 ---
 title: "Posts"
 subtitle: "Browse essays, technical notes, and worked examples by date, category, or keyword."
+author: ""
+code-tools: false
 page-layout: full
 toc: false
 listing:
